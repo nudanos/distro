@@ -1,0 +1,13 @@
+[Unit]
+Description=NuDanOS local configuration socket
+
+[Socket]
+ListenStream=/run/vyatta/configd/main.sock
+SocketUser=root
+SocketGroup=vyattacfg
+SocketMode=0660
+DirectoryMode=0750
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

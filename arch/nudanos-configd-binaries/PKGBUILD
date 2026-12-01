@@ -1,18 +1,19 @@
 pkgbase=nudanos-configd-binaries
 pkgname=(nudanos-configd-binaries nudanos-configd-service)
 pkgver=2.18
-pkgrel=1
+pkgrel=2
 pkgdesc='NuDanOS configd and configuration provider executables'
 arch=('x86_64')
 url='https://github.com/nudanos/configd'
 license=('GPL-2.0-only' 'MPL-2.0' 'BSD-3-Clause' 'MIT' 'Apache-2.0')
 depends=('glibc' 'audit' 'run-parts')
 makedepends=('go')
-source=('sources.tsv' 'stage-components.go' 'configd.sysusers' 'configd-bus-owner.conf')
+source=('sources.tsv' 'stage-components.go' 'configd.sysusers' 'configd-bus-owner.conf' 'configd.socket')
 sha256sums=('73558c5ec5b7bf22bb0e644ded271f24f39e53627aa7753aae9d7ba8813eba16'
             'bbb7bf7d6b0e6ee3fab89243bc3fe249cf24a7a6a102ebba90775ae44e030204'
-            'a508d2eac67270bb5871a5cc52ccaae23a3a5eae7cede2bb19fea2d36bd88349'
-            '60500d97283ffc58951a9600af1984d77b4e7e59023a49c755f6746f748638d3')
+            '1fcac5777ed3b282c840379f638f1c0dc30c1b4f8c9be55ef96e40501009c77b'
+            '60500d97283ffc58951a9600af1984d77b4e7e59023a49c755f6746f748638d3'
+            'f68d8a8a4c5a8360360a1cbec3d821c3daa2081d650d18d585ee37a550b0c8ae')
 while read -r repo ref import_path digest; do
     file="${repo//\//-}-$ref.tar.gz"
     source+=("$file::https://codeload.github.com/$repo/tar.gz/$ref")
@@ -93,6 +94,8 @@ package_nudanos-configd-service() {
     local danos="$srcdir/gopath/src/github.com/danos" name units="$pkgdir/usr/lib/systemd/system"
     install -Dm644 "$srcdir/configd.sysusers" "$pkgdir/usr/lib/sysusers.d/nudanos-configd.conf"
     install -Dm644 "$danos/configd/debian/configd.tmpfile" "$pkgdir/usr/lib/tmpfiles.d/nudanos-configd.conf"
+    sed -i '/^d[[:space:]]\+\/run\/vyatta\/configd[[:space:]]/c\d /run/vyatta/configd 0750 root vyattacfg -' \
+        "$pkgdir/usr/lib/tmpfiles.d/nudanos-configd.conf"
     install -d "$pkgdir/usr/share/dbus-1" "$pkgdir/etc/vci/bus.d" "$pkgdir/etc/vyatta" \
         "$pkgdir/etc/commit/pre-hooks.d" "$pkgdir/etc/commit/post-hooks.d"
     sed -e 's|<user>messagebus</user>|<user>dbus</user>|' \
@@ -105,8 +108,10 @@ package_nudanos-configd-service() {
         install -Dm644 "$danos/vci/debian/vyatta-vci-bus.vyatta-vci-bus.$name" "$units/vyatta-vci-bus.$name"
     done
     install -m644 "$danos/configd/debian/configd.service" "$units/configd.service"
+    install -m644 "$srcdir/configd.socket" "$units/configd.socket"
     install -d "$units/configd.service.d"
-    printf '%s\n' '[Unit]' 'Requires=vyatta-vci-bus.service' 'After=vyatta-vci-bus.service' \
+    printf '%s\n' '[Unit]' 'Requires=vyatta-vci-bus.service configd.socket' 'After=vyatta-vci-bus.service configd.socket' \
+        '[Service]' 'Sockets=configd.socket' \
         > "$units/configd.service.d/vci.conf"
     "$srcdir/bin/stage-components" "$pkgdir" "$danos/configd/debian/yangd.component" \
         "$danos/provisiond/debian/provisiond.component" "$danos/notifyd/debian/notifyd.component" \

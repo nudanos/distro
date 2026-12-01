@@ -8,6 +8,10 @@ runuser -u builder -- bash -c 'cd "$1" && makepkg --noconfirm' _ "$dir"
 pacman -U --noconfirm "$dir"/nudanos-configd-binaries-[0-9]*-x86_64.pkg.tar.zst \
     "$dir"/nudanos-configd-service-[0-9]*-x86_64.pkg.tar.zst
 pacman -Qkk nudanos-configd-binaries nudanos-configd-service
+pacman -Qo /usr/lib/systemd/system/configd.socket
+systemd-tmpfiles --create /usr/lib/tmpfiles.d/nudanos-configd.conf
+test "$(stat -c '%a:%U:%G' /run/vyatta/configd)" = 750:root:vyattacfg
+id -nG configd | tr ' ' '\n' | grep -Fx vyattacfg
 pacman -Qo /usr/bin/configd /usr/bin/provisiond /usr/lib/vci/notify/bin/notifyd /usr/lib/vci/ephemera/bin/ephemerad
 test "$(readlink /usr/lib/systemd/system/net.vyatta.vci.config.yangd.service)" = configd.service
 test "$(readlink /usr/lib/systemd/system/net.vyatta.vci.config.provisiond.v1.service)" = provisiond.service
