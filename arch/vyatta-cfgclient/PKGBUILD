@@ -6,19 +6,25 @@ arch=('x86_64')
 url='https://github.com/nudanos/vyatta-cfg'
 license=('LGPL-2.1-only')
 depends=('glibc' 'gcc-libs' 'jansson' 'perl' 'python' 'uriparser' 'vyatta-util')
-makedepends=('chrpath' 'cpputest' 'swig')
+makedepends=('chrpath' 'swig')
+checkdepends=('cmake')
 _commit=5ad5a8649b3fd02a304483c50cd6afed6542b23e
-source=("vyatta-cfg-$_commit.tar.gz::https://codeload.github.com/nudanos/vyatta-cfg/tar.gz/$_commit")
-sha256sums=('fad392aee05c9e3b151068d170cce0cc0cf45ded62c319cee19dba78823e1b74')
+source=("vyatta-cfg-$_commit.tar.gz::https://codeload.github.com/nudanos/vyatta-cfg/tar.gz/$_commit"
+        "cpputest-4.0.tar.gz::https://codeload.github.com/cpputest/cpputest/tar.gz/refs/tags/v4.0")
+sha256sums=('fad392aee05c9e3b151068d170cce0cc0cf45ded62c319cee19dba78823e1b74'
+            '0b66d20661f232d2a6af124c4455c8ccc9a4ce72d29f6ad4877eb385faaf5108')
 
 prepare() {
     cd "vyatta-cfg-$_commit"
+    sed -i 's|/usr/include/CppUTest/|CppUTest/|g' cpputest/Makefile.am
     autoreconf -fi
 }
 
 build() {
     cd "vyatta-cfg-$_commit"
-    ./configure --prefix=/opt/vyatta --libdir=/usr/lib --includedir=/usr/include
+    cpputest_CFLAGS="-I$srcdir/cpputest-4.0/include" \
+    cpputest_LIBS="-L$srcdir/cpputest-build/lib -lCppUTestExt -lCppUTest" \
+        ./configure --prefix=/opt/vyatta --libdir=/usr/lib --includedir=/usr/include
     make src/libvyatta-config.la src/client/python3/libCfgClient.la
     local perl_core
     perl_core=$(perl -MConfig -e 'print "$Config{archlibexp}/CORE"')
@@ -27,7 +33,14 @@ build() {
 
 check() {
     cd "vyatta-cfg-$_commit"
-    make -C cpputest check
+    # Arch's 4.0-6 static archive carries GCC 15 LTO bytecode. Compile the
+    # matching test library with the same toolchain as the cfg test binaries.
+    local test_build="$srcdir/cpputest-build"
+    cmake -S "$srcdir/cpputest-4.0" -B "$test_build" \
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DTESTS=OFF -DBUILD_SHARED_LIBS=OFF \
+        -DCMAKE_ARCHIVE_OUTPUT_DIRECTORY="$test_build/lib"
+    cmake --build "$test_build" --parallel 2
+    make -C cpputest check CPPFLAGS="$CPPFLAGS -I$srcdir/cpputest-4.0/include"
 }
 
 package() {

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Run inside a disposable Arch base-devel container with the recipes at /recipes.
 set -euo pipefail
-pacman -Syu --needed --noconfirm uriparser jansson perl python chrpath cpputest swig
+pacman -Syu --needed --noconfirm uriparser jansson perl python python-crypt_r chrpath swig cmake
 useradd --create-home builder
-for name in vyatta-util vyatta-cfgclient; do
+for name in vyatta-util vyatta-cfgclient pam-vyatta-passwd; do
     dir="/home/builder/$name"
     install -d -o builder -g builder "$dir"
     cp -R "/recipes/$name/." "$dir/"
@@ -17,3 +17,4 @@ if /opt/vyatta/sbin/vyatta-validate-type -q ipv4 999.0.2.1; then
 fi
 python -c 'from vyatta import configd; assert configd.Client'
 perl -MVyatta::Configd -e 'die unless Vyatta::Configd::Client->can("new")'
+python -c 'import ctypes; m = ctypes.CDLL("/usr/lib/security/pam_vyatta_passwd.so"); assert m.pam_sm_chauthtok'

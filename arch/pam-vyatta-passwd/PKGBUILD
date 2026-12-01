@@ -1,0 +1,29 @@
+pkgname=pam-vyatta-passwd
+pkgver=2.46
+pkgrel=1
+pkgdesc='NuDanOS PAM password module for the configuration daemon'
+arch=('x86_64')
+url='https://github.com/nudanos/vyatta-login'
+license=('GPL-2.0-only')
+depends=('glibc' 'jansson' 'pam' 'vyatta-cfgclient' 'vyatta-util')
+checkdepends=('python-crypt_r')
+_commit=7dc1a7941ed92ebcb2827a124a3333de6d13a314
+source=("vyatta-login-$_commit.tar.gz::https://codeload.github.com/nudanos/vyatta-login/tar.gz/$_commit")
+sha256sums=('3e26a0b76cb06796c8652e581d695578db6eb7f147d6fc7bb0f52df6420bf1c3')
+
+build() {
+    cd "vyatta-login-$_commit"
+    LDFLAGS="$LDFLAGS -Wl,-z,defs" make -C src
+}
+
+check() {
+    cd "vyatta-login-$_commit"
+    python tests/password-rpc.py
+    python tests/password-persistence.py
+    python tests/password-rpc-autosave.py
+}
+
+package() {
+    cd "vyatta-login-$_commit"
+    make -C src DESTDIR="$pkgdir" install
+}
