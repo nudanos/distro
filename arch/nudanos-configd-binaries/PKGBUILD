@@ -1,0 +1,72 @@
+pkgname=nudanos-configd-binaries
+pkgver=2.18
+pkgrel=1
+pkgdesc='NuDanOS configd and configuration provider executables'
+arch=('x86_64')
+url='https://github.com/nudanos/configd'
+license=('GPL-2.0-only' 'MPL-2.0' 'BSD-3-Clause' 'MIT' 'Apache-2.0')
+depends=('glibc' 'audit')
+makedepends=('go')
+source=('sources.tsv')
+sha256sums=('c21dea4d3d613fbc1eb8a7d470204db2d697ce5658262f53560a8faa9e056acb')
+while read -r repo ref import_path digest; do
+    file="${repo//\//-}-$ref.tar.gz"
+    source+=("$file::https://codeload.github.com/$repo/tar.gz/$ref")
+    sha256sums+=("$digest")
+    noextract+=("$file")
+done < "${startdir:-$PWD}/sources.tsv"
+
+prepare() {
+    local repo ref path digest dir series patch
+    while read -r repo ref path digest; do
+        dir="$srcdir/gopath/src/$path"
+        mkdir -p "$dir"
+        tar -xzf "$srcdir/${repo//\//-}-$ref.tar.gz" -C "$dir" --strip-components=1
+        series="$dir/debian/patches/series"
+        if [[ -f $series ]]; then
+            while read -r patch; do
+                [[ -z $patch || $patch == \#* ]] && continue
+                patch --batch -d "$dir" -p1 < "$dir/debian/patches/$patch"
+            done < "$series"
+        fi
+        if [[ $repo == nudanos/* ]]; then
+            # The historical source uses the unversioned Go import paths.
+            find "$dir" -name '*.go' -type f -exec sed -i \
+                -e 's|"github.com/godbus/dbus\([/"]\)|"github.com/godbus/dbus/v5\1|g' \
+                -e 's|"github.com/coreos/go-systemd\([/"]\)|"github.com/coreos/go-systemd/v22\1|g' {} +
+        fi
+    done < "$srcdir/sources.tsv"
+}
+
+_go_env() {
+    export GO111MODULE=off GOPROXY=off GOPATH="$srcdir/gopath" CGO_ENABLED=1
+    export GOFLAGS='-trimpath -buildvcs=false'
+}
+
+build() {
+    _go_env
+    mkdir -p "$srcdir/bin"
+    go build -o "$srcdir/bin/" github.com/danos/configd/cmd/... \
+        github.com/danos/provisiond/cmd/... github.com/danos/notifyd/cmd/... \
+        github.com/danos/ephemera/cmd/...
+}
+
+check() {
+    _go_env
+    go test -count=1 github.com/danos/configd/... github.com/danos/provisiond/... \
+        github.com/danos/notifyd/... github.com/danos/ephemera/...
+}
+
+package() {
+    local name
+    for name in configd provisiond notifyd args2cpath callrpc cfgcli cfgcmds cfgdbg \
+        cfgdiff cfgparse cfgread configdcaps gettree normalize platform-setup \
+        yang2path yang2rev yangc yanggraph; do
+        install -Dm755 "$srcdir/bin/$name" "$pkgdir/usr/bin/$name"
+    done
+    for name in ephemerad activate deactivate; do
+        install -Dm755 "$srcdir/bin/$name" "$pkgdir/usr/lib/vci/ephemera/bin/$name"
+    done
+    install -Dm755 "$srcdir/bin/featcaps" "$pkgdir/opt/vyatta/bin/featcaps"
+    install -Dm755 "$srcdir/bin/cfgcli-args-encoder" "$pkgdir/usr/lib/cfgcli/bin/cfgcli-args-encoder"
+}
