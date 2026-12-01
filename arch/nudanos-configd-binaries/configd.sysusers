@@ -1,0 +1,5 @@
+g secrets -
+g vyattacfg -
+g vyattasu -
+u configd - "NuDanOS configuration daemon" /run/configd /usr/bin/nologin
+m configd secrets

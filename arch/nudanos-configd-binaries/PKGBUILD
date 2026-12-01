@@ -1,4 +1,5 @@
-pkgname=nudanos-configd-binaries
+pkgbase=nudanos-configd-binaries
+pkgname=(nudanos-configd-binaries nudanos-configd-service)
 pkgver=2.18
 pkgrel=1
 pkgdesc='NuDanOS configd and configuration provider executables'
@@ -7,8 +8,11 @@ url='https://github.com/nudanos/configd'
 license=('GPL-2.0-only' 'MPL-2.0' 'BSD-3-Clause' 'MIT' 'Apache-2.0')
 depends=('glibc' 'audit' 'run-parts')
 makedepends=('go')
-source=('sources.tsv')
-sha256sums=('73558c5ec5b7bf22bb0e644ded271f24f39e53627aa7753aae9d7ba8813eba16')
+source=('sources.tsv' 'stage-components.go' 'configd.sysusers' 'configd-bus-owner.conf')
+sha256sums=('73558c5ec5b7bf22bb0e644ded271f24f39e53627aa7753aae9d7ba8813eba16'
+            'bbb7bf7d6b0e6ee3fab89243bc3fe249cf24a7a6a102ebba90775ae44e030204'
+            'a508d2eac67270bb5871a5cc52ccaae23a3a5eae7cede2bb19fea2d36bd88349'
+            '60500d97283ffc58951a9600af1984d77b4e7e59023a49c755f6746f748638d3')
 while read -r repo ref import_path digest; do
     file="${repo//\//-}-$ref.tar.gz"
     source+=("$file::https://codeload.github.com/$repo/tar.gz/$ref")
@@ -48,6 +52,7 @@ build() {
     mkdir -p "$srcdir/bin"
     go build -o "$srcdir/bin/goyacc" golang.org/x/tools/cmd/goyacc
     PATH="$srcdir/bin:$PATH" go generate github.com/danos/yang/xpath/grammars/...
+    go build -o "$srcdir/bin/stage-components" "$srcdir/stage-components.go"
     go build -o "$srcdir/bin/" github.com/danos/configd/cmd/... \
         github.com/danos/provisiond/cmd/... github.com/danos/notifyd/cmd/... \
         github.com/danos/ephemera/cmd/...
@@ -59,8 +64,8 @@ check() {
     go test -v -count=1 -timeout=2m github.com/danos/notifyd/...
 }
 
-package() {
-    local name
+package_nudanos-configd-binaries() {
+    local name repo ref path digest license_file
     for name in configd provisiond args2cpath callrpc cfgcli cfgcmds cfgdbg \
         cfgdiff cfgparse cfgread configdcaps gettree normalize platform-setup \
         yang2path yang2rev yangc yanggraph; do
@@ -74,4 +79,39 @@ package() {
     install -Dm755 "$srcdir/bin/cfgcli-args-encoder" "$pkgdir/usr/lib/cfgcli/bin/cfgcli-args-encoder"
     install -Dm644 "$srcdir/gopath/src/github.com/danos/configd/cmd/cfgcli/scripts/cfgcli-args-encoder" \
         "$pkgdir/usr/lib/cfgcli/cfgcli-args-encoder"
+    while read -r repo ref path digest; do
+        for license_file in "$srcdir/gopath/src/$path"/{LICENSE,LICENSE.txt,COPYING,NOTICE}; do
+            [[ -f $license_file ]] || continue
+            install -Dm644 "$license_file" "$pkgdir/usr/share/licenses/$pkgname/$repo/${license_file##*/}"
+        done
+    done < "$srcdir/sources.tsv"
+}
+
+package_nudanos-configd-service() {
+    pkgdesc='NuDanOS configd, private VCI bus and provider service definitions'
+    depends=("nudanos-configd-binaries=$pkgver" 'dbus' 'systemd' 'lu' 'vyatta-cstore')
+    local danos="$srcdir/gopath/src/github.com/danos" name units="$pkgdir/usr/lib/systemd/system"
+    install -Dm644 "$srcdir/configd.sysusers" "$pkgdir/usr/lib/sysusers.d/nudanos-configd.conf"
+    install -Dm644 "$danos/configd/debian/configd.tmpfile" "$pkgdir/usr/lib/tmpfiles.d/nudanos-configd.conf"
+    install -d "$pkgdir/usr/share/dbus-1" "$pkgdir/etc/vci/bus.d" "$pkgdir/etc/vyatta" \
+        "$pkgdir/etc/commit/pre-hooks.d" "$pkgdir/etc/commit/post-hooks.d"
+    sed -e 's|<user>messagebus</user>|<user>dbus</user>|' \
+        -e 's|/usr/share/dbus-1/system-services|/usr/share/vci/dbus-services|' \
+        -e 's|<includedir>system.d</includedir>|<includedir>/usr/share/vci/bus.d</includedir>|' \
+        -e '/<allow own="net.vyatta.configd"\/>/d' "$danos/vci/vcidbus/vyatta-vci-bus.conf" \
+        > "$pkgdir/usr/share/dbus-1/vyatta-vci-bus.conf"
+    install -Dm644 "$srcdir/configd-bus-owner.conf" "$pkgdir/usr/share/vci/bus.d/configd-owner.conf"
+    for name in service socket; do
+        install -Dm644 "$danos/vci/debian/vyatta-vci-bus.vyatta-vci-bus.$name" "$units/vyatta-vci-bus.$name"
+    done
+    install -m644 "$danos/configd/debian/configd.service" "$units/configd.service"
+    install -d "$units/configd.service.d"
+    printf '%s\n' '[Unit]' 'Requires=vyatta-vci-bus.service' 'After=vyatta-vci-bus.service' \
+        > "$units/configd.service.d/vci.conf"
+    "$srcdir/bin/stage-components" "$pkgdir" "$danos/configd/debian/yangd.component" \
+        "$danos/provisiond/debian/provisiond.component" "$danos/notifyd/debian/notifyd.component" \
+        "$danos/ephemera/debian/ephemerad.component"
+    install -d "$pkgdir/usr/share/configd/yang"
+    install -m644 "$danos/configd/yang/configd-v1.yang" "$danos/configd/yang/yangd-v1.yang" \
+        "$danos/notifyd/yang/notifyd-v1.yang" "$danos/ephemera/yang/ephemerad-v1.yang" "$pkgdir/usr/share/configd/yang/"
 }
