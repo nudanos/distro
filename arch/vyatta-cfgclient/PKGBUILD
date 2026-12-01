@@ -9,6 +9,7 @@ license=('LGPL-2.1-only')
 depends=('glibc' 'gcc-libs' 'jansson' 'perl' 'perl-json' 'python' 'uriparser' 'vyatta-util')
 makedepends=('chrpath' 'swig')
 checkdepends=('cmake')
+options=('staticlibs')
 _commit=5ad5a8649b3fd02a304483c50cd6afed6542b23e
 source=("vyatta-cfg-$_commit.tar.gz::https://codeload.github.com/nudanos/vyatta-cfg/tar.gz/$_commit"
         "cpputest-4.0.tar.gz::https://codeload.github.com/cpputest/cpputest/tar.gz/refs/tags/v4.0")
@@ -71,7 +72,11 @@ package_vyatta-cstore() {
     local perl_dir
     perl_dir=$(perl -MConfig -e 'print $Config{vendorarch}')
     install -d "$pkgdir/usr/lib" "$pkgdir/usr/bin" "$pkgdir/opt/vyatta/sbin"
-    ./libtool --mode=install install -c src/libvyatta-cstore-compat.la "$pkgdir/usr/lib/"
+    install -m755 src/.libs/libvyatta-cstore-compat.so.1.0.0 "$pkgdir/usr/lib/"
+    install -m644 src/.libs/libvyatta-cstore-compat.a "$pkgdir/usr/lib/"
+    chrpath -d "$pkgdir/usr/lib/libvyatta-cstore-compat.so.1.0.0"
+    ln -s libvyatta-cstore-compat.so.1.0.0 "$pkgdir/usr/lib/libvyatta-cstore-compat.so.1"
+    ln -s libvyatta-cstore-compat.so.1 "$pkgdir/usr/lib/libvyatta-cstore-compat.so"
     ./libtool --mode=install install -c src/my_cli_shell_api "$pkgdir/opt/vyatta/sbin/"
     ln -s /opt/vyatta/sbin/my_cli_shell_api "$pkgdir/usr/bin/cli-shell-api"
     make DESTDIR="$pkgdir" install-vincludeHEADERS
