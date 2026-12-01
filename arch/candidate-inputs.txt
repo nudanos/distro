@@ -1,0 +1,464 @@
+configd 2.18 amd64 21b889a52df4cf7b3b9cc8f20ccc6ae1c85522ddd3029a99176c71f44f7b9e39 (configd)
+  Depends: adduser, cli-shell-api, libcap2-bin, lu, provisiond, yangd, libaudit1 (>= 1:2.2.1), libc6 (>= 2.34)
+  Built-Using: golang-1.24 (= 1.24.4-1), golang-dbus (= 5.1.0-1), golang-fsnotify (= 1.8.0-3), golang-github-coreos-go-systemd (= 22.5.0-1), golang-github-danos-aaa (= 2.4), golang-github-danos-config (= 1.12), golang-github-danos-encoding (= 0.12), golang-github-danos-mgmterror (= 1:1.11), golang-github-danos-utils (= 1.10), golang-github-danos-yang (= 2.14), golang-github-go-ini-ini (= 1.67.0-1), golang-github-jsouthworth-objtree (= 1.0-0vyatta5+nudanos3), golang-go.crypto (= 1:0.25.0-1), golang-golang-x-sys (= 0.22.0-1), golang-jsouthworth-dyn (= 1.0.1+nudanos3), golang-jsouthworth-hash (= 1.0+nudanos3), golang-jsouthworth-immutable (= 1.0.1+nudanos2), golang-jsouthworth-seq (= 1.0.1+nudanos2), golang-jsouthworth-transduce (= 1.0.1+nudanos3), golang-jsouthworth-try (= 1.0+nudanos3), vyatta-component-infra (= 4.15)
+yangd 2.18 amd64 a5a61ef3dfae5467e7a0669a2042224c73c50f49165bf57c64c87abe98fcae1d (configd)
+  Depends: adduser, libcap2-bin, lu, yangd-v1-yang, deb-vci-helper
+  Built-Using: golang-1.24 (= 1.24.4-1), golang-dbus (= 5.1.0-1), golang-fsnotify (= 1.8.0-3), golang-github-coreos-go-systemd (= 22.5.0-1), golang-github-danos-aaa (= 2.4), golang-github-danos-config (= 1.12), golang-github-danos-encoding (= 0.12), golang-github-danos-mgmterror (= 1:1.11), golang-github-danos-utils (= 1.10), golang-github-danos-yang (= 2.14), golang-github-go-ini-ini (= 1.67.0-1), golang-github-jsouthworth-objtree (= 1.0-0vyatta5+nudanos3), golang-go.crypto (= 1:0.25.0-1), golang-golang-x-sys (= 0.22.0-1), golang-jsouthworth-dyn (= 1.0.1+nudanos3), golang-jsouthworth-hash (= 1.0+nudanos3), golang-jsouthworth-immutable (= 1.0.1+nudanos2), golang-jsouthworth-seq (= 1.0.1+nudanos2), golang-jsouthworth-transduce (= 1.0.1+nudanos3), golang-jsouthworth-try (= 1.0+nudanos3), vyatta-component-infra (= 4.15)
+config-utils 2.18 amd64 49bc0c2100dc8bed7c1611df89995d7d6a79537302397c739e102541e4a9d0e4 (configd)
+  Depends: bash (>= 5~) | vyatta-bash (>= 1:4.4-1vyatta12), cli-shell-api, libc6 (>= 2.34)
+  Built-Using: golang-1.24 (= 1.24.4-1), golang-dbus (= 5.1.0-1), golang-fsnotify (= 1.8.0-3), golang-github-coreos-go-systemd (= 22.5.0-1), golang-github-danos-aaa (= 2.4), golang-github-danos-config (= 1.12), golang-github-danos-encoding (= 0.12), golang-github-danos-mgmterror (= 1:1.11), golang-github-danos-utils (= 1.10), golang-github-danos-yang (= 2.14), golang-github-go-ini-ini (= 1.67.0-1), golang-github-jsouthworth-objtree (= 1.0-0vyatta5+nudanos3), golang-go.crypto (= 1:0.25.0-1), golang-golang-x-sys (= 0.22.0-1), golang-jsouthworth-dyn (= 1.0.1+nudanos3), golang-jsouthworth-hash (= 1.0+nudanos3), golang-jsouthworth-immutable (= 1.0.1+nudanos2), golang-jsouthworth-seq (= 1.0.1+nudanos2), golang-jsouthworth-transduce (= 1.0.1+nudanos3), golang-jsouthworth-try (= 1.0+nudanos3), vyatta-component-infra (= 4.15)
+yang-utils 2.18 amd64 a1ce815012f7f4163cdb3558344ae9adaa318c1f6886207a7d72459fc6994d0a (configd)
+  Depends: libc6 (>= 2.34)
+  Built-Using: golang-1.24 (= 1.24.4-1), golang-dbus (= 5.1.0-1), golang-fsnotify (= 1.8.0-3), golang-github-coreos-go-systemd (= 22.5.0-1), golang-github-danos-aaa (= 2.4), golang-github-danos-config (= 1.12), golang-github-danos-encoding (= 0.12), golang-github-danos-mgmterror (= 1:1.11), golang-github-danos-utils (= 1.10), golang-github-danos-yang (= 2.14), golang-github-go-ini-ini (= 1.67.0-1), golang-github-jsouthworth-objtree (= 1.0-0vyatta5+nudanos3), golang-go.crypto (= 1:0.25.0-1), golang-golang-x-sys (= 0.22.0-1), golang-jsouthworth-dyn (= 1.0.1+nudanos3), golang-jsouthworth-hash (= 1.0+nudanos3), golang-jsouthworth-immutable (= 1.0.1+nudanos2), golang-jsouthworth-seq (= 1.0.1+nudanos2), golang-jsouthworth-transduce (= 1.0.1+nudanos3), golang-jsouthworth-try (= 1.0+nudanos3), vyatta-component-infra (= 4.15)
+vyatta-login 2.46 amd64 4cf0547b5031a6f81cacc480affda68313fd184bfdacbed2682bd0a84e9e95c3 (vyatta-login)
+  Depends: adduser, configd (>= 2.17), libpam-modules, libpam-modules-bin, libpam-runtime (>= 1.0.1-5), libfile-temp-perl, libipc-run3-perl, libnetaddr-ip-perl, libtemplate-perl, libjson-perl, libvyatta-cfgclient-perl, python3, python3-crypt-r, python3-vyatta-cfgclient, util-linux (>= 2.20.1-5), whois, vyatta-debian-pam-configs-config, vyatta-debian-passwd-config, vyatta-debian-system-config, vyatta-debian-systemd-config, vyatta-util (>= 0.16), vyatta-cfg, vyatta-password-renewal (>= 2.44), perl:any
+vyatta-system-login-v1-yang 2.46 all f9dc2c7aa2a42a181f92d8786ea4a503d4342cf577ec58d0d5b979c5c3f11664 (vyatta-login)
+  Depends: cracklib-runtime, libpwquality-tools, vyatta-login (>= 2.45), vyatta-system-v1-yang, configd-v1-yang, vyatta-types-v1-yang, ietf-yang-types-yang, vyatta-system-tacplus-v1-yang
+vyatta-system-login-user-isolation-v1-yang 0.33 all 321e59e674a364856344f24c365699eaa188c45985ed417b20560263e48960d6 (cli-sandbox)
+  Depends: pam-sandbox, cli-sandbox, mmdebstrap, vyatta-system-v1-yang, vyatta-system-login-v1-yang, configd-v1-yang
+vyatta-vci-bus 4.15 all a2d3ba7ce2ea0a70617d77e1c9bc8b93a8649fe310520a507e0d75d604c81b88 (vyatta-component-infra)
+  Depends: dbus, ephemerad, lsb-base (>= 3.0-6), notifyd
+provisiond 2.10 amd64 5abe95be110fb0beb9d857785b351ce4cfe2d81de7a828762c7226f9a9eefd99 (provisiond)
+  Depends: deb-vci-helper, libc6 (>= 2.34)
+  Built-Using: golang-1.24 (= 1.24.4-1), golang-dbus (= 5.1.0-1), golang-github-coreos-go-systemd (= 22.5.0-1), golang-github-danos-config (= 1.12), golang-github-danos-encoding (= 0.12), golang-github-danos-mgmterror (= 1:1.11), golang-github-danos-utils (= 1.10), golang-github-danos-yang (= 2.14), golang-github-go-ini-ini (= 1.67.0-1), golang-github-jsouthworth-objtree (= 1.0-0vyatta5+nudanos3), golang-jsouthworth-dyn (= 1.0.1+nudanos3), golang-jsouthworth-hash (= 1.0+nudanos3), golang-jsouthworth-immutable (= 1.0.1+nudanos2), golang-jsouthworth-seq (= 1.0.1+nudanos2), golang-jsouthworth-transduce (= 1.0.1+nudanos3), golang-jsouthworth-try (= 1.0+nudanos3), vyatta-component-infra (= 4.15)
+cli-shell-api 1.36 amd64 d882ba612deaf3ddd6749c04b6edf6787a76d3f6db4994515d611858a8621903 (vyatta-cfg)
+  Depends: libvyatta-config2 (>= 1.36), vyatta-curl-wrapper, perl:any, libc6 (>= 2.34), libgcc-s1 (>= 3.0), libjansson4 (>= 2.14), libstdc++6 (>= 5.2), liburiparser1 (>= 0.6.0), libvyatta-util1 (>= 0.31)
+lu 1:0.4 amd64 f92ce611c24c0e3fa27760b815a5dfceb700aa67628c6995265411ef796287ae (lu)
+  Depends: libc6 (>= 2.34)
+yangd-v1-yang 2.18 all 93cbd86e9aec5b7877e7b2e1fcd1f5df7ad6e0101c2f3baa9123804261e180cc (configd)
+deb-vci-helper 4.15 amd64 c433526f64051796e99b127968fd3d28aef4d1b0b32cf2381c7eaadabb61a0df (vyatta-component-infra)
+  Depends: vyatta-vci-bus, libc6 (>= 2.34)
+  Built-Using: golang-1.24 (= 1.24.4-1), golang-dbus (= 5.1.0-1), golang-github-coreos-go-systemd (= 22.5.0-1), golang-github-danos-encoding (= 0.12), golang-github-danos-mgmterror (= 1:1.11), golang-github-danos-utils (= 1.10), golang-github-go-ini-ini (= 1.67.0-1), golang-github-jsouthworth-objtree (= 1.0-0vyatta5+nudanos3)
+vyatta-bash 1:7 all 058e733ad08a73f5c39697aeafce743076080d2b82444ace7c664f72ff2e198c (vyatta-bash)
+  Depends: bash (>= 5~)
+libvyatta-cfgclient-perl 1.36 amd64 8c7a2a881d1af1810f93c82304c9cf69addeeb3495333594568d9c2b0c848bb7 (vyatta-cfg)
+  Depends: libvyatta-config2 (>= 1.36), libc6 (>= 2.38), libgcc-s1 (>= 3.0), libperl5.40 (>= 5.40.0), libstdc++6 (>= 13.1), liburiparser1 (>= 0.6.0), libvyatta-util1 (>= 0.31)
+python3-vyatta-cfgclient 1.36 amd64 461a9b09c0ee646bfbfcc089763bf699a470c92325f36437f37ea8e7de156f91 (vyatta-cfg)
+  Depends: libvyatta-config2 (>= 1.36), python3 (<< 3.14), python3 (>= 3.13~), python3:any (>= 3.2~), libc6 (>= 2.14), libgcc-s1 (>= 3.0), libpython3.13 (>= 3.13.0~rc3), libstdc++6 (>= 13.1), liburiparser1 (>= 0.6.0), libvyatta-util1 (>= 0.31)
+vyatta-debian-pam-configs-config 1.13 all 87469b6d4863cdde48dbd78379b9c6a39bb3f537d5306b87efa60b07398b2b08 (vyatta-debian-pam-configs-config)
+  Pre-Depends: at, auditd, cron, openssh-server
+vyatta-debian-passwd-config 1.4 all d1552dd98112a82abacfd113ac4adfa3db04e8a4d15debcddfe1f5ce6621c0d9 (vyatta-debian-passwd-config)
+  Pre-Depends: passwd
+vyatta-debian-system-config 1.24 all 391d0cd876dfac1840b0e5814108e62ac17114c40820a44c059c2ddc04a53e4a (vyatta-debian-system-config)
+  Depends: adduser, apt, auditd, ddclient, dnsmasq, ipvsadm, isc-dhcp-relay, isc-dhcp-server, man-db, ntpsec, radvd, rsyslog, snmpd, sudo, systemd, udev
+vyatta-debian-systemd-config 6 all 2823ac9bafe6b5ca8cdb9a832a340ae83b8f99b89f2ae214775252191354e0cd (vyatta-debian-systemd-config)
+  Pre-Depends: systemd
+  Depends: vyatta-debian-system-config (>= 1.8)
+vyatta-util 0.31 amd64 087ed2862afd441849513990d8d4c9ed0cd7635a94827eb46a89f23516c47fbf (vyatta-util)
+  Depends: libvyatta-util1 (= 0.31), libc6 (>= 2.34)
+vyatta-cfg 1.36 amd64 12a2caedb36756c7ea3af5f0ce221b732e9fdca8b362412ba052270fcf5560e9 (vyatta-cfg)
+  Depends: adduser, bsdutils (>= 1:2.13), cli-shell-api (>= 1.36), config-utils, libfile-sync-perl, libio-prompt-perl, libjson-perl, libvyatta-config-perl, libxml-xpath-perl, procps (>= 1:3.2.7-3), sed (>= 4.1.5), sysstat, vcli, vyatta-config-shell, vyatta-op-config-v1-yang, perl:any, libc6 (>= 2.38), libgcc-s1 (>= 3.0), libjansson4 (>= 2.14), libstdc++6 (>= 11), liburiparser1 (>= 0.6.0), libvyatta-util1 (>= 0.31)
+vyatta-password-renewal 2.46 amd64 79a860ea977733c35777d241503dfc186991ec2c8ee109525279c31652ced8f2 (vyatta-login)
+  Depends: libc6 (>= 2.25), libjansson4 (>= 2.14), libpam0g (>= 0.99.7.1), libvyatta-config2 (>= 1.34), libipc-run3-perl, perl, python3, libpam-pwquality, python3-vyatta-cfgclient
+vyatta-system-v1-yang 1.36 all 6cc7b89079ddd2c2836a30de034235fca03409d9cca89ed333f3836009dac705 (vyatta-cfg)
+  Depends: libdatetime-format-iso8601-perl, libjson-perl, sysstat, perl:any, configd-v1-yang, ietf-yang-types-yang
+configd-v1-yang 2.18 all 7f8146a6c0b9c970e91296d0eb19bd09aa8c5aa087eb6318f081e3cfafcb6c7f (configd)
+  Depends: configd (>= 2.18)
+vyatta-types-v1-yang 1.36 all cc9e2f91ca97d06dd23f5cdd2bf0a77b24963416c12624236158a15529f2eeb2 (vyatta-cfg)
+  Depends: ietf-inet-types-yang, ietf-yang-types-yang, configd-v1-yang
+ietf-yang-types-yang 2.18 all 91b4203c7c1a16df728c7576190adfc18fc94b7e7bdc2e08ee8da1cba84d04b6 (configd)
+vyatta-system-tacplus-v1-yang 1.37 all 93d79a5acf5f493abe4d7bfc3a2bbccfcaec217b460a5f27dd2ec83f127b6c75 (vyatta-tacacs)
+  Depends: vyatta-cfg (>= 1.16), vyatta-op-show-tacplus-v1-yang, vyatta-tacacs (>= 1.37), vyatta-tacplus-aaa-plugin (>= 1.37), vyatta-system-v1-yang, vyatta-system-login-v1-yang, vyatta-types-v1-yang, configd-v1-yang, vyatta-interfaces-v1-yang, vyatta-dscp-v1-yang
+pam-sandbox 0.33 amd64 af8d5cbed815414848b0ca05da81b2e964b19e056011c96c83280969c61c57a9 (cli-sandbox)
+  Depends: cli-sandbox, libpam-runtime, libc6 (>= 2.33), libpam0g (>= 0.99.7.1), libsystemd0 (>= 221)
+cli-sandbox 0.33 all e3aa5882e01acc760e8fd519398af270f0fd7959be896b38dd058511fc7ac7d0 (cli-sandbox)
+  Depends: systemd-container, python3 (>= 3.5), python3-shared-storage, python3-yaml, python3:any
+ephemerad 0.1.6 amd64 388f012e27a38c366967a64bdda81c3c9c7c6fccca3e1de54944dd7deaa7d4e3 (vci-ephemeral)
+  Depends: libc6 (>= 2.34), deb-vci-helper
+notifyd 0.1.6 amd64 839896c64d0278f080810fa52ed44b7f6bfe3815c461de6294ccfb3cced622ed (notifyd)
+  Depends: libc6 (>= 2.34), deb-vci-helper
+libvyatta-config2 1.36 amd64 9bac2ac5f6f34e055c3af98f3ec4c4e48c86084e44e6db35d6ce96d3a9239728 (vyatta-cfg)
+  Depends: libc6 (>= 2.14), libgcc-s1 (>= 3.0), libjansson4 (>= 2.14), libstdc++6 (>= 13.1), liburiparser1 (>= 0.6.0), libvyatta-util1 (>= 0.31)
+vyatta-curl-wrapper 0.11 all c267693895b64790ac9b95ff9815f6ca2e34bbaf160297333707c93da78e687c (vyatta-curl-wrapper)
+  Depends: curl, curl-alternative, libipc-run3-perl, libtry-tiny-perl, perl:any
+libvyatta-util1 0.31 amd64 9bdf9c183a0c7304cd646455bfa3ffe0b4cb4db7db95fc079456a842d9492061 (vyatta-util)
+  Depends: liburiparser1 (>= 0.6.0), libc6 (>= 2.7)
+ntpsec 1.2.5+dfsg-1+nudanos1 amd64 343ccdb88461143c3ce11a0f052175811228bc8dc637fcfa1e9f16a371d33e02 (ntpsec)
+  Pre-Depends: init-system-helpers (>= 1.54~)
+  Depends: netbase, python3, python3-ntp (= 1.2.5+dfsg-1+nudanos1), tzdata, systemd | systemd-standalone-sysusers | systemd-sysusers, libbsd0 (>= 0.0), libc6 (>= 2.38), libcap2 (>= 1:2.10), libssl3t64 (>= 3.0.0)
+snmpd 5.9.5.2+dfsg-3+nudanos1 amd64 366ea8af7bed4dc6a7954cab662ab92aed9a264d9166931e2e3400a16196280e (net-snmp)
+  Pre-Depends: init-system-helpers (>= 1.54~)
+  Depends: libc6 (>= 2.38), libcap2 (>= 1:2.10), libsnmp45 (= 5.9.5.2+dfsg-3+nudanos1), debconf (>= 0.5) | debconf-2.0, systemd | systemd-standalone-sysusers | systemd-sysusers, debconf, libsnmp-base
+libvyatta-config-perl 1.36 amd64 773a360c690d101e41b6f6a7456acdea06b1910cbf65d748fdc5652adf02afb4 (vyatta-cfg)
+  Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.0), libperl5.40 (>= 5.40.0), libstdc++6 (>= 11), liburiparser1 (>= 0.6.0), libvyatta-config2 (>= 1.36), libvyatta-util1 (>= 0.31)
+vcli 1.36 all a4db35c80551faaddcce59da01a4f4f909633f8a89a2da2febe7b3c11d5aa58f (vyatta-cfg)
+  Depends: bash (>= 5~) | vyatta-bash (>= 1:4.4-1vyatta12), cli-shell-api, config-utils, vyatta-config-shell, vyatta-op-shell
+vyatta-config-shell 1.36 all 21e606198e2fec7d3b194eb59ac0c6a8569c322ddb84b87f2b42592be8a371a0 (vyatta-cfg)
+  Depends: bash (>= 5~) | vyatta-bash (>= 1:4.4-1vyatta12), bash-completion, config-utils
+vyatta-op-config-v1-yang 1.36 all 3455e255e33ae1aeb901a2cad06c4e5b8dbffcc80e3a6639ad5efdc032261283 (vyatta-cfg)
+  Depends: cli-shell-api, vyatta-config-shell, yang-utils, vyatta-opd-extensions-v1-yang, vyatta-op-show-v1-yang
+ietf-inet-types-yang 2.18 all 64c75700e019545e1b0abf610cb3af7aefa7e0bc7ad27d846ab14b43aa63ff60 (configd)
+vyatta-op-show-tacplus-v1-yang 1.37 all 5f6ace75e924270d7af054495dde5704870c633652c0428c771338342da419dd (vyatta-tacacs)
+  Depends: vyatta-tacacs (>= 1.37), vyatta-opd-extensions-v1-yang, vyatta-op-show-v1-yang, vyatta-op-show-system-v1-yang
+vyatta-tacacs 1.37 all 0c548a4b2d9e4d21c12a7b07751b3fa365e0700d1b7da11d99133d0f651bece6 (vyatta-tacacs)
+  Depends: vyatta-system | vyatta-cfg-system, vyatta-cfg, vyatta-sssd-cfg, libipc-run3-perl, libnet-ip-perl, libpam-runtime (>= 1.0.5), libreadonly-perl, tacplusd (>= 1.25), libpam-tacplus, libnss-tacplus, libtacplus-map1, libvyatta-interface-perl (>= 1.66), libvyatta-dscp-perl, python3-dbus, python3, perl:any, python3:any
+vyatta-tacplus-aaa-plugin 1.37 amd64 5e997a1955e0188b92c4753c47124ad9e628517de0a452dea986ee9287538d5f (vyatta-tacacs)
+  Depends: libc6 (>= 2.34), configd, vyatta-opd
+  Built-Using: golang-1.24 (= 1.24.4-1), golang-dbus (= 5.1.0-1), golang-github-danos-aaa (= 2.4), golang-github-danos-utils (= 1.10)
+vyatta-interfaces-v1-yang 2.11 amd64 93339d478bf03147d456017e14733ac405c40e0aacadd20b7d4c1abd1d1b3435 (vyatta-interfaces)
+  Depends: vyatta-interfaces, libc6 (>= 2.34), configd-v1-yang, vyatta-types-v1-yang, vyatta-system-network-v1-yang
+vyatta-dscp-v1-yang 1.36 all c8dd2e8a1924efc5d1da0b8134ca826c9c4d46870ca9aa60c7f07a88844c74e2 (vyatta-cfg)
+  Depends: ietf-inet-types-yang, configd-v1-yang
+python3-shared-storage 0.33 all 21a2163df11246aa57365fe379bc4f967ba1becaa153779a0cef5659cb03d9f1 (cli-sandbox)
+  Depends: python3 (>= 3.5), python3:any
+curl-alternative 0.11 all 85ed4b7b9e0181253f81e574c00e40fdb465ea12eac1736f77ab3047ddf26a91 (vyatta-curl-wrapper)
+  Depends: curl
+python3-ntp 1.2.5+dfsg-1+nudanos1 amd64 f3e38f9727466a6e2f0af20f32e9d344579176891e452bc7897e727b0486b332 (ntpsec)
+  Depends: python3, python3:any, libbsd0 (>= 0.0), libc6 (>= 2.29), libssl3t64 (>= 3.0.0)
+libsnmp45 5.9.5.2+dfsg-3+nudanos1 amd64 91e223b2dc723bc3d0b16a589344dced39de0338b0b9e2fafbb4e452a88bfbfd (net-snmp)
+  Depends: libc6 (>= 2.38), libnl-3-200 (>= 3.2.21), libnl-route-3-200 (>= 3.2.7), libpci3 (>= 1:3.5.1), libperl5.40 (>= 5.40.0), libsensors5 (>= 1:3.5.0), libssl3t64 (>= 3.0.0), libwrap0 (>= 7.6-4~), libsnmp-base
+libsnmp-base 5.9.5.2+dfsg-3+nudanos1 all b9a80c2b9e7b54df64396e42c0010c54c834db835e6756448b79436eb2e0649f (net-snmp)
+vyatta-op-shell 1.19 all e275ebe81b43b093f191770e500b8b2cef2b1836d48d0066a62537b1205fc8eb (opd)
+  Depends: bash (>= 5~) | vyatta-bash (>= 1:4.4-1vyatta12), bash-completion, less, opc
+vyatta-opd-extensions-v1-yang 1.19 all 59d2d6d14d8fce9bf05587a1b71ad689a7255f84fd9b6111ff37bc33875e89ae (opd)
+  Depends: vyatta-opd
+vyatta-op-show-v1-yang 2.21 all ff36b27733db73407e53a6ddfa63bc782a33896f1a1f6c6d61c72fc1ec04d10d (vyatta-op)
+  Depends: vyatta-opd-extensions-v1-yang
+vyatta-op-show-system-v1-yang 2.43 all 56a652ef3520bd8bac5de6249238c1a18aab7738097f0b6146874fe78c5896d5 (vyatta-cfg-system)
+  Depends: vyatta-opd-extensions-v1-yang, vyatta-op-show-v1-yang
+vyatta-system 2.43 amd64 268d95e248ac52dcff3b0fd9a6227fe2e53d6b8efd2c2709e997d81cb9ceba6d (vyatta-cfg-system)
+  Depends: adduser, tzdata-legacy, apt-transport-https, at, bash-completion, busybox, console-setup, fonts-terminus, cron, debsums, dmidecode, grub-common, host, ipmitool, iproute2, iputils-arping, isc-dhcp-client, kbd (>= 1.12-14), less, libconfig-inifiles-perl, libfile-slurp-perl, libio-prompt-perl, libipc-system-simple-perl, libnetaddr-ip-perl, libpam-runtime (>= 1.0.1-5), libswitch-perl, libsys-hostname-long-perl, libtemplate-perl, libtime-duration-perl, libvyatta-cfgclient-perl, libvyatta-config-perl, libvyatta-reboot-reason-perl, libxml-bare-perl, lm-sensors, lsof, mgetty, pciutils, procps (>= 1:3.2.7-3), python3, radvd, sudo, systemd, systemd-journal-remote, util-linux (>= 2.20.1-5), vyatta-bash, vyatta-cfg, vyatta-debian-pam-configs-config, vyatta-debian-passwd-config, vyatta-debian-system-config, vyatta-debian-systemd-config, vyatta-login, vyatta-opd, vyatta-util (>= 0.16), vyatta-forwarding, whois, wireshark-common, yang-utils, perl:any
+vyatta-cfg-system 2.43 amd64 4f1b8cf772df65812a38d5a1c81b1ba398ea971e3e0d62af90ac0a28eaf1a6c6 (vyatta-cfg-system)
+  Depends: vyatta-interfaces-erspan-v1-yang, vyatta-interfaces-loopback-v1-yang, vyatta-interfaces-tunnel-v1-yang, vyatta-interfaces-vti-v1-yang, vyatta-security-ssh-known-hosts-v1-yang, vyatta-service-dns-v1-yang, vyatta-service-snmp-v1-yang, vyatta-service-ssh, vyatta-service-ssh-v1-yang, vyatta-service-telnet-v1-yang, vyatta-system-login-v1-yang, vyatta-system-misc-v1-yang, vyatta-system-network-v1-yang, vyatta-system-package-v1-yang, vyatta-system-syslog-v1-yang, vyatta-system-time-v1-yang
+vyatta-sssd-cfg 0.56 all 6818cbb4abf517afea32e70daecce238541b3ce6d07983a411c11eda0031700b (vyatta-sssd)
+  Pre-Depends: sssd-common (>= 1.16.3-3danos4)
+  Depends: ldb-tools, libauthen-pam-perl, libnss-sss, libpam-runtime, lsb-base (>= 3.0-6), python3, python3-vyatta-sssd, sssd-ldap, sssd-tools | sssd, vyatta-cfg, perl:any
+tacplusd 1.29 amd64 12f21c5685fc1b0c591d9ae47e462c423d1080cd6fc94757d57098724cb6cba1 (tacplusd)
+  Depends: adduser, lsb-base (>= 3.0-6), libc6 (>= 2.34), libglib2.0-0t64 (>= 2.12.0), libsystemd0 (>= 243), libtac3 (>= 1.6.1)
+libpam-tacplus 1.6.1-1danos3+nudanos1 amd64 f5ddf6c59d8362f1d88eb91705a09341e18d88636b5d4f95d31fcd0bc8ac2a12 (libpam-tacplus)
+  Depends: libc6 (>= 2.38), libpam0g (>= 0.99.7.1), libtac3 (>= 1.6.1), libtacplus-map1 (>= 1.0.0), libpam-runtime
+libnss-tacplus 1.0.4-cl5.1.0u11.1+nudanos1 amd64 4b59a51a0ba92d0309b674ac55fdceeb49f7bb27f0b7c04b3c603a84e105c749 (libnss-tacplus)
+  Depends: libaudit1 (>= 1:2.2.1), libc6 (>= 2.34), libtac3 (>= 1.6.1), libtacplus-map1 (>= 1.0.1-cl4u1)
+libtacplus-map1 1.0.1-cl5.1.0u9+nudanos1 amd64 047b33d3daa4fa520316f046268679d0b340041938432aa7e3b4682c48d138d6 (libtacplus-map)
+  Depends: libaudit1 (>= 1:2.4), libc6 (>= 2.33), adduser
+libvyatta-interface-perl 2.11 all bed5bd686a4481572e6330316d11acd024c952d692ba574500d468fd53b7c5be (vyatta-interfaces)
+  Depends: libconfig-tiny-perl, libfile-slurp-perl, libio-interface-perl, libreadonly-perl, libvyatta-ioctl-perl, libvyatta-portmonitor (>= 3.7), iproute2 (>= 4.19.0-0vyatta2), vyatta-vrrp (>= 3.0)
+vyatta-opd 1.19 amd64 25c55fd0f1f2e10f5e855d5017041fe6762fc3a852d6a4c847a868c4a7a267d5 (opd)
+  Depends: adduser, libcap2-bin, lsb-base (>= 3.0-6), lu, libaudit1 (>= 1:2.2.1), libc6 (>= 2.34)
+vyatta-interfaces 2.11 all e2382426b24d5a15e484ffbc1e391c8046c824abb3dcfb27cd7be84605ff6e29 (vyatta-interfaces)
+  Depends: ebtables, vyatta-interfaces-base, vplane-config | vyatta-kernel-forwarding, vyatta-cfg (>= 1.17), vyatta-op (>= 1.0), vyatta-system (>= 1.6.1), iproute2 (>= 4.12.0-0vyatta4)
+vyatta-system-network-v1-yang 2.43 all 976646691093802aeef6113c457c1040efc0542ed417f1942b14e0d704919ff5 (vyatta-cfg-system)
+  Depends: vplane-config (>= 2.47) | vyatta-kernel-forwarding, vyatta-dataplane-cfg-ip4-0 | vyatta-kernel-forwarding, vyatta-dataplane-cfg-pb-vyatta:arp-0 | vyatta-kernel-forwarding, vyatta-dataplane-cfg-pb-vyatta:ip6-0 | vyatta-kernel-forwarding, vyatta-dataplane-cfg-pb-vyatta:nd6-0 | vyatta-kernel-forwarding, vyatta-dataplane-cfg-pb-vyatta:icmp-ratelimit-0 | vyatta-kernel-forwarding, vyatta-forwarding, vyatta-interfaces (>= 1.32), vyatta-system, vyatta-types-v1-yang, vyatta-system-v1-yang, configd-v1-yang
+opc 1.19 amd64 aaf755db18f903247a8e8879ecaa171ad3b598b101b09acdcd213154a9ebf1eb (opd)
+  Depends: libc6 (>= 2.34)
+libvyatta-reboot-reason-perl 2.43 all 03d94345d6152991e9ecb4a7fd3965c81c0960cb74fa09f112e4b9142161f5f6 (vyatta-cfg-system)
+vyatta-interfaces-erspan-v1-yang 2.11 all e77102bfdb243737fbe65fec413953aefd3d06ee44c493d9bfcc77c51309a94d (vyatta-interfaces)
+  Depends: vyatta-interfaces, vyatta-dscp-v1-yang, vyatta-interfaces-v1-yang, vyatta-types-v1-yang, configd-v1-yang
+vyatta-interfaces-loopback-v1-yang 2.11 all 7db6da306fd0d54fe6c8cd9117246c71e8102cedede4eca50084cd9bee2801ce (vyatta-interfaces)
+  Depends: vyatta-interfaces, vyatta-interfaces-v1-yang, configd-v1-yang
+vyatta-interfaces-tunnel-v1-yang 2.11 all dd71514af67c0822c1e319e64f92a6f40c9ca627a8f01c973a70cb4bb3988e7b (vyatta-interfaces)
+  Depends: vyatta-interfaces, vyatta-dscp-v1-yang, vyatta-interfaces-v1-yang, vyatta-types-v1-yang, configd-v1-yang
+vyatta-interfaces-vti-v1-yang 2.15 all c034243f0456b4c2488ebcea12d12e89942b9105a0e3a5c5b28e026666bff5df (vyatta-security-vpn)
+  Depends: vyatta-cfg (>= 0.117), vyatta-interfaces, vyatta-interfaces-v1-yang, vyatta-types-v1-yang, configd-v1-yang
+vyatta-security-ssh-known-hosts-v1-yang 0.14 all 2dceef7d07a7ec5b28b711d132734cda6f548900c387a3056302dc64dc39ff9a (vyatta-client-ssh)
+  Depends: vyatta-service-ssh, vyatta-cfg, vyatta-opd-extensions-v1-yang, vyatta-op-show-v1-yang, vyatta-op-show-security-v1-yang, vyatta-types-v1-yang, vyatta-security-v1-yang, configd-v1-yang
+vyatta-service-dns-v1-yang 1.17 all 0067d82a22e2d8adee68a67ad7a47eab53c45e922e0dd9ef6f85b862c833cbb4 (vyatta-service-dns)
+  Depends: vci-service-dns, vyatta-types-v1-yang, ietf-yang-types-yang, vyatta-services-v1-yang, vyatta-interfaces-v1-yang, configd-v1-yang, vyatta-system-v1-yang, vyatta-system-network-v1-yang
+vyatta-service-snmp-v1-yang 0.55 all 8e4e3ae67f7a975bb2640904d6c64d083f9947225d1e3e7efe112fe3e3c29e7d (vyatta-service-snmp)
+  Depends: vyatta-service-snmp, configd-v1-yang, vyatta-services-v1-yang, vyatta-system-syslog-v1-yang, vyatta-types-v1-yang, libmodule-load-conditional-perl
+vyatta-service-ssh 0.26 amd64 9df291e3b98613a431a9cec9e4568c4584da60c8df2ed95271c745403eb6240d (vyatta-service-ssh)
+  Depends: openssh-server, ssh, libpam-systemd, vyatta-cfg, vyatta-debian-ssh-server-config, perl:any
+vyatta-service-ssh-v1-yang 0.26 all 416ba2129f87ebdeaa40762218c1fb4809be019f2a5063b8768bea8e09c72243 (vyatta-service-ssh)
+  Depends: vyatta-service-ssh, vyatta-types-v1-yang, vyatta-services-v1-yang, configd-v1-yang, vyatta-system-v1-yang, vyatta-system-login-v1-yang
+vyatta-service-telnet-v1-yang 1.13 all 69fbab56c6c8f4307534431cc6ac57455d967427759848f718fb7e719209b12a (vyatta-service-telnet)
+  Depends: vyatta-service-telnet, vyatta-types-v1-yang, vyatta-services-v1-yang, configd-v1-yang, vyatta-system-v1-yang
+vyatta-system-misc-v1-yang 2.43 all 579c015c3d89c5fd2ddd4a69c0d585267740994d0b0bdd633bf87ef18336af82 (vyatta-cfg-system)
+  Depends: vyatta-system, vyatta-system-v1-yang, configd-v1-yang
+vyatta-system-package-v1-yang 2.43 all a9d417212e923d3f0f8df48fe8c8e9e626c7eb9db3a4203ba265d60015b2bdc5 (vyatta-cfg-system)
+  Depends: vyatta-system, vyatta-types-v1-yang, vyatta-system-v1-yang, configd-v1-yang
+vyatta-system-syslog-v1-yang 1.27 all dacc39e1b5e7c207f3d87c3599f5bb7f8fc5c9a407b65e81ff7a33b942678a14 (vyatta-syslog)
+  Depends: golang-syslog, rsyslog-openssl (>= 8.1908.0), vyatta-cfg (>= 1.16), vyatta-service-snmp (>= 0.40), vyatta-syslog, vyatta-types-v1-yang, vyatta-system-v1-yang, configd-v1-yang, vyatta-interfaces-v1-yang
+vyatta-system-time-v1-yang 0.24 all 707b4f6fcc77dbfb693b9e20d3d6277cc1817786e4a48c5d87e7b9cc142b29df (vyatta-service-ntp)
+  Depends: vyatta-service-ntp, vyatta-system-v1-yang, configd-v1-yang, vyatta-interfaces-v1-yang
+python3-vyatta-sssd 0.56 all f8879836b58ab6f89a771ce95b93e185a3ffa8cbc2a06163930009b8e1d392c0 (vyatta-sssd)
+  Depends: libpam-sss, python3, python3-sss, python3:any
+libtac3 1.6.1-1danos3+nudanos1 amd64 c90ac3a17a71f33ca403269e559e4cd5c13b834e95b308832b708919ddc72a11 (libpam-tacplus)
+  Depends: libc6 (>= 2.25)
+libvyatta-portmonitor 3.9 all 2cfb7116505c924053bc0269815ff5ff45ff3affe181667501a13aa8989e8e0c (vyatta-service-portmonitor)
+  Depends: vyatta-cfg (>= 1.26), libconfig-tiny-perl
+vyatta-vrrp 3.10 all b817ae45ad97d1eb586c161b016cbee7a963724a24458c6580b55b107044b564 (vyatta-vrrp)
+  Depends: bmon (>= 3.5), dbus, iftop, iproute2 (>= 4.4.0), keepalived (>= 1.2.24-git66c870aa+vyatta32), vyatta-cfg (>= 0.99.83), vyatta-interfaces (>= 0.5), vyatta-op-network, vyatta-system (>= 1.6.1), python3, python3-gi, python3-pydbus
+vyatta-interfaces-base 2.11 amd64 9ab2e23425b9f56813e528cbe8d0ce4925f670d0bc439530eb0b9045351d8cf7 (vyatta-interfaces)
+  Depends: bmon, ethtool, iftop, libfile-slurp-perl, libfile-remove-perl, libipc-run3-perl, libtry-tiny-perl, libvyatta-cfgclient-perl, libvyatta-dataplane-perl (>= 2.85), libvyatta-dscp-perl, libvyatta-interface-perl, libvyatta-misc-perl, libvyatta-vifconfig-perl, vplane-config | vyatta-kernel-forwarding, vyatta-cfg (>= 0.105.3), vyatta-op (>= 1.0), vyatta-system (>= 1.6.1), vyatta-dataplane-cfg-pb-vyatta:breakout-0 | vyatta-kernel-forwarding, vyatta-dataplane-cfg-pb-vyatta:garp-0 | vyatta-kernel-forwarding, libvyatta-dataplane-proto-support (>= 3.11.2), perl:any
+vplane-config 2.107 all ef173dbf343fc8c3f6b6faa27f3828c170fac8ace54fd39d0919b48214c3c2a3 (vplane-config)
+  Depends: bmon (>= 3.5), iproute (>= 20120319-vyatta+1), iputils-arping, libconfig-tiny-perl, libdata-validate-ip-perl, libfile-remove-perl, libipc-system-simple-perl, libjson-perl, libmodule-load-conditional-perl, libvyatta-dataplane-perl, libvyatta-interface-perl, libvyatta-vplaned-perl, libsort-key-perl, netplug, vplane-controller (>= 1.2.0), vyatta-cfg (>= 0.104.32), vyatta-dataplane-cfg-affinity-1, vyatta-dataplane-cfg-npf-cfg-2, vyatta-dataplane-op-affinity-0, vyatta-dataplane-op-nd6-2, vyatta-dataplane-op-route-2, vyatta-dataplane-op-route6-1, vyatta-interfaces-dataplane-rpc-v1-yang (>= 2.107), perl:any, python3
+vyatta-kernel-forwarding 0.6 all a78d127c3909cdd15cb2619845a6877de3b5c9b57d4bc2ae77d5c70c038d2222 (vyatta-kernel-forwarding)
+  Depends: udev, iptables
+vyatta-op 2.21 amd64 989174c4df6244bf88efad24e4e2830daf6f6736716c5cafc4a34520bf67353c (vyatta-op)
+  Depends: libjansson4, mail-transport-agent, vyatta-bash, vyatta-cfg (>= 0.107), vyatta-op-shell, vyatta-system
+vyatta-op-show-security-v1-yang 2.43 all a5c1df4e78ea9c52669de5ec783846c32e2346610a205293da6ef6cc755f8a81 (vyatta-cfg-system)
+  Depends: vyatta-opd-extensions-v1-yang, vyatta-op-show-v1-yang
+vyatta-security-v1-yang 1.36 all 2c8b1568260cfaf5a8aed5f79acfdda005d7fefb8695eee6de38348db361a4b4 (vyatta-cfg)
+  Depends: configd-v1-yang
+vci-service-dns 1.17 amd64 6e97604ceafe2176292d2c16c8120dddfca5c6ffded21411a980ca649ceb994e (vyatta-service-dns)
+  Depends: chvrf, ddclient, dnsmasq, systemd, deb-vci-helper, libc6 (>= 2.34)
+vyatta-services-v1-yang 1.36 all 3a0700306ab162185b4fa44c907f45ce4267b399e6248b7b43f6fc112544762c (vyatta-cfg)
+  Depends: configd-v1-yang
+vyatta-service-snmp 0.55 amd64 57c54c8a8913d5e6e617b8be545af56e2eb1dd7c35ae6f7077f995f875b1d4a5 (vyatta-service-snmp)
+  Depends: libsocket-perl, libsocket6-perl, snmp (>= 5.7.3+dfsg-2+vyatta7), snmpd (>= 5.7.3+dfsg-2+vyatta7), snmptrapd, libsnmp-extension-passpersist-perl, libsnmp-perl, libsnmp-vyatta-perl, libvyatta-reboot-reason-perl, vyatta-cfg, vyatta-system (>= 1.6.1), vyatta-syslog (>= 1.25), perl:any, python3, vyatta-dataplane-op-npf-op-0 | vyatta-dataplane-op-npf-op-1 | vyatta-kernel-forwarding, vyatta-mibs-misc (>= 0.4), vyatta-omrfc5676, vyatta-platform-util, vyatta-entity-sensor-subagent
+vyatta-debian-ssh-server-config 1.6 all 0e393df954a7ce56d5b6089d43155221d7a69450f58be0de162b7add83548151 (vyatta-debian-ssh-server-config)
+  Depends: openssh-server
+vyatta-service-telnet 1.13 amd64 a8ff332cb7979393bbd8edeae54862007ffd1dbac633444b6923951c45399191 (vyatta-service-telnet)
+  Depends: systemd, vyatta-cfg, telnetd, libpam-systemd, perl:any, libc6 (>= 2.34)
+golang-syslog 1.27 amd64 bd7ea9f57db4ebc8541ec86eaac87fdb68b563fc818be9b642ad82ab7270c026 (vyatta-syslog)
+vyatta-syslog 1.27 amd64 4839a892beb45c2d82f6e97da9ced01c2da94559f7d876aae6470b037813f4b2 (vyatta-syslog)
+  Depends: cron, libarray-utils-perl, libfile-slurp-perl, libfile-temp-perl, libnet-ip-perl, libnetaddr-ip-perl, libparse-syslog-perl, libsys-hostname-long-perl, libsys-syslog-perl, libtemplate-perl, libtie-ixhash-perl, libvyatta-cfgclient-perl, logrotate, rsyslog | system-log-daemon, vyatta-system, vyatta-util (>= 0.16), perl:any
+vyatta-service-ntp 0.24 all 07e2c6182500e0e22786474fcaefdf3b60a111cc63d3a4b48d71f26f5ed5f520 (vyatta-service-ntp)
+  Depends: vyatta-cfg (>= 1.16), libvyatta-interface-perl (>= 1.26), vyatta-system (>= 2.21.6), ntpsec, ntpsec-ntpdate, netplug, perl:any
+keepalived 1:2.4.3-0nudanos1 amd64 a9789f0b52c30c2b848f83a5f558bceb4fcf1a02accaa878c880e5d19522b632 (keepalived)
+  Pre-Depends: init-system-helpers (>= 1.54~)
+  Depends: iproute2, libc6 (>= 2.38), libglib2.0-0t64 (>= 2.26.0), libmnl0 (>= 1.0.4-1~), libnftnl11 (>= 1.1.2), libnl-3-200 (>= 3.2.27), libnl-genl-3-200 (>= 3.2.7), libpcre2-8-0 (>= 10.22), libsnmp45 (>= 5.9.5.2+dfsg), libssl3t64 (>= 3.0.0), libsystemd0 (>= 214)
+vyatta-op-network 2.21 amd64 8711a69183e79349915bb1c4c317be2cb31d6696f4d648d78b130756be6b8cb4 (vyatta-op)
+  Depends: iptraf-ng, iputils-ping (>= 3:20161105-1vyatta2), libnetaddr-ip-perl, net-tools, traceroute, vplane-config (>= 2.96) | vyatta-kernel-forwarding, vyatta-op, libc6 (>= 2.34), libjansson4 (>= 2.14), libmnl0 (>= 1.0.3-4~)
+libvyatta-dataplane-perl 2.107 all 2916748f43fde34c63f14fb95c21a5b4e94232ee70c821bbdaca498d18e65433 (vplane-config)
+  Depends: libconfig-tiny-perl, libgoogle-protocolbuffers-perl, libipc-run3-perl, libjson-perl, libvyatta-dataplane-proto-support, libzmq-constants-perl, libzmq-libzmq3-perl, vyatta-platform-util (>= 2.1)
+libvyatta-dataplane-proto-support 3.14.26 all a7468ea7ab8adf4d1446d4175bda3f95be5580b00b71c1779def9bf7305fe0fa (vyatta-dataplane)
+  Depends: perl:any
+libvyatta-vplaned-perl 2.107 all c9bee3bd16f3479ae8d4fde129087035c8382dd5ca40f049ddc6dbdbe50506ad (vplane-config)
+  Depends: libjson-perl, libzmq-libzmq3-perl, libgoogle-protocolbuffers-perl, libmime-base64-perl, libvyatta-dataplane-proto-support, libvyatta-controller-proto-support
+netplug 1.2.9.2-5+vyatta11+nudanos2 amd64 207c250d79ba3dbec8c0ff57f810542a999567fd8f98e9ab809b636b7e63eec8 (netplug)
+  Depends: libc6 (>= 2.34), iproute2 | iproute, lsb-base (>= 3.2-14)
+vplane-controller 3.7.2 amd64 a2eaeabe39215a4590713a6123a21d8eb8a40d2dffd4adda90222533eb90598e (vplane-controller)
+  Depends: adduser, perl:any, libb64-0d (>= 1.2), libc6 (>= 2.38), libczmq4 (>= 4.0.0), libedit2 (>= 2.11-20080614-0), libinih1 (>= 40), libjson-c5 (>= 0.15), libmnl0 (>= 1.0.3-4~), libprotobuf-c1 (>= 1.0.1), libsystemd0, libvplaned1 (>= 3.7.2), libzmq5 (>= 3.2.3+dfsg), lsb-base (>= 3.0-6)
+vyatta-interfaces-dataplane-rpc-v1-yang 2.107 all 07e5ee8c57695b9e23490af0a888db31cc0fee42b93a7301ca47d3bac68cbfe9 (vplane-config)
+  Depends: configd-v1-yang, vyatta-types-v1-yang, vplane-config-backend (>= 2.107), vyatta-interfaces-base
+chvrf 3.3 all 1a38370563c5cf0fa40e15bf2fe2d7a589c57f5f8c3b813f7c0a5bcfcf7fc538 (vrf-manager)
+  Depends: libvyatta-vrfmanager-perl, iproute2 (>= 4.14.1-0vyatta3), iproute2 (<< 4.15) | iproute2 (>= 4.15.0-0vyatta2), linux-image-vrf | vyatta-kernel-forwarding, perl:any
+snmp 5.9.5.2+dfsg-3+nudanos1 amd64 f5b1f61d8c841f70c291f8d3fc921fe7f3b3dbf73620904e5975b2903f0febf7 (net-snmp)
+  Depends: libc6 (>= 2.38), libsnmp45 (= 5.9.5.2+dfsg-3+nudanos1), libssl3t64 (>= 3.0.0), libsnmp-base
+snmptrapd 5.9.5.2+dfsg-3+nudanos1 amd64 40f6ac7049eee48ae24b9477d51d0c7e9ec2e8afc123ba355eec860a37fc1e73 (net-snmp)
+  Depends: libc6 (>= 2.38), libnetsnmptrapd45 (>= 5.9.5.2+dfsg), libsnmp45 (= 5.9.5.2+dfsg-3+nudanos1), libwrap0 (>= 7.6-4~), init-system-helpers (>= 1.51), systemd | systemd-standalone-sysusers | systemd-sysusers, snmpd
+libsnmp-perl 5.9.5.2+dfsg-3+nudanos1 amd64 42a793187b724fe0fcae2bc949d3ff046b9b0be9cdd31a7afaa2ecd0472bf405 (net-snmp)
+  Depends: perl (>= 5.40.1-6+deb13u1), perlapi-5.40.1, libc6 (>= 2.38), libnetsnmptrapd45 (>= 5.9.5.2+dfsg), libsnmp45 (>= 5.9.5.2+dfsg)
+libsnmp-vyatta-perl 0.55 amd64 8f2c897f956197d991fa9202a100761381d31d77fda93a5e651fce7be134aa08 (vyatta-service-snmp)
+  Depends: libsnmp-perl, libvyatta-cfgclient-perl
+vyatta-mibs-misc 0.18 all 419555d2330d5e1c99776866ef451c910bea63aebaf17fb9c81aa4e6df12dcd1 (vyatta-mibs-misc)
+  Depends: vyatta-snmp-mibs-misc
+vyatta-omrfc5676 0.55 amd64 c15ead81af5bdca551fe6d0d01daf71faa48ab94a9d540ed898a172e0a5f848a (vyatta-service-snmp)
+  Depends: libc6 (>= 2.38), libsnmp45 (>= 5.9.5.2+dfsg)
+vyatta-platform-util 2.21 all db01127f2c3dc8fa80f514dfa6223ef0a9c5cd71ebbb6f85a27c6a4fc1d15b2a (vyatta-platform)
+  Depends: python3-vyatta-platform-detect, python3, detect-hw-router-intf-cap
+vyatta-entity-sensor-subagent 0.55 amd64 1403ded7cc2887314485cc5fc68df244f63017a1b5d658f1c70d2c4941a231dc (vyatta-service-snmp)
+  Depends: perl:any, libc6 (>= 2.38), libsnmp45 (>= 5.9.5.2+dfsg)
+ntpsec-ntpdate 1.2.5+dfsg-1+nudanos1 amd64 ed1ab79b068560c4960c724c88c57cb34af60c4e34b9c410ebc42c8d78eeba6f (ntpsec)
+  Depends: netbase, ntpsec-ntpdig (= 1.2.5+dfsg-1+nudanos1)
+libzmq-constants-perl 1.04-1vyatta2+nudanos2 all fd3ad2ded52a4b37df89d626c40a4aeebc4e4f16cd97dfa41a1dfcf9dabb6f9c (libzmq-constants-perl)
+  Depends: perl:any
+libzmq-libzmq3-perl 1.19-1vyatta5+nudanos2 amd64 25b52e9e3d4c7d020da28da0384c2c46f16b6a204c38a06f9ad5fd8af7f6c337 (libzmq-libzmq3-perl)
+  Depends: perl (>= 5.40.1-6+deb13u1), perlapi-5.40.1, libc6 (>= 2.34), libzmq5 (>= 3.2.3+dfsg), libtask-weaken-perl, libzmq-constants-perl (>= 1.04)
+libvyatta-controller-proto-support 3.7.2 all 7ffaedc271e9785580f9e3d7d2e5a95aeb773c358295c4c8225ca6d0a9c0f613 (vplane-controller)
+  Depends: perl:any, python3, libgoogle-protocolbuffers-perl, python3-protobuf
+libvplaned1 3.7.2 amd64 ad941d1c31638b00fafb5c9e7215d2384e6373540993f196ab9e0abfe615d0d0 (vplane-controller)
+  Depends: libb64-0d (>= 1.2), libc6 (>= 2.4), libczmq4 (>= 3.0.2), libjson-c5 (>= 0.15), libprotobuf-c1 (>= 1.0.1)
+vplane-config-backend 2.107 all 92e1b0fa71bba2cd31c8975ad55b85484140f2e2803c124ba374933119431b71 (vplane-config)
+  Depends: vyatta-dataplane (>= 3.13.39), libvyatta-vplaned-perl (>= 2.107), python3, perl:any
+libvyatta-vrfmanager-perl 3.3 all 144eb7021b8c466785d60f099734c972fc8fd31a1b6ce3803c0e06d4277711dc (vrf-manager)
+  Depends: libreadonly-perl, linux-image-vrf | vyatta-kernel-forwarding, perl:any
+libnetsnmptrapd45 5.9.5.2+dfsg-3+nudanos1 amd64 f7da201d91c0b97d983d0ab6ae9b95d902f1a701bde9304c052a2a6f5ddd4f74 (net-snmp)
+  Depends: libc6 (>= 2.38), libmariadb3 (>= 3.0.0), libsnmp45 (= 5.9.5.2+dfsg-3+nudanos1), libsnmp-base
+vyatta-snmp-mibs-misc 0.18 all 91d7614be65cc3f10d1f35360b590065025881ac1719b98b3eaacb19f65ded43 (vyatta-mibs-misc)
+python3-vyatta-platform-detect 2.21 all b57d1ae3f0c4607204b365167e5257083e5ce49b6ec3d9c496f2261414fbc561 (vyatta-platform)
+  Depends: python3:any (>= 3.3~), dmidecode
+ntpsec-ntpdig 1.2.5+dfsg-1+nudanos1 amd64 8ffaad8c78f82bfc321dc3c51e162f6ac63181a32b1e38cd0dd69bc07cda6f22 (ntpsec)
+  Depends: python3 (>= 3.3), python3-ntp (= 1.2.5+dfsg-1+nudanos1)
+
+Candidate source artifacts
+cli-sandbox 0.33
+  4373994aa7b88c7caf1813c5f06219dff5d9912f56b1d0a4ca73444f6cb9dfbb 996 cli-sandbox_0.33.dsc
+  21125992a835e8c715f16873f93f10a1b9c9b14150ce0f90cf41581e821efb49 47056 cli-sandbox_0.33.tar.gz
+configd 2.18
+  076a19170d0bbe9d2c3f9bdd41a3740893b55062b06340a9059faf0a6d4dcc53 2335 configd_2.18.dsc
+  b90d6883d1889af02c20b6bcdf67eeb1283595c7591e7be7f5a11ce94ae93956 290021 configd_2.18.tar.gz
+golang-github-danos-aaa 2.4
+  21d90bdb40de508f8546df46982a79be2ba237e266390db2b2c1585031b8360c 836 golang-github-danos-aaa_2.4.dsc
+  0b734d6631166c8f10c796419d935b4e23dc7a274fa077c333839dd99101e63a 9284 golang-github-danos-aaa_2.4.tar.xz
+golang-github-danos-config 1.12
+  302ff59a926db3a37003a3035975f44222a2c6fd639b397c74df7e941371cf1c 1378 golang-github-danos-config_1.12.dsc
+  2bbe558326a53f1b136c359118298f6716dd78b5a086573f8a226f06d6fc01d6 109568 golang-github-danos-config_1.12.tar.xz
+golang-github-danos-encoding 0.12
+  5ea2e7997a42ab651506be2372df71bf3b446b481e2f8f667513e5f40ccf0f2e 885 golang-github-danos-encoding_0.12.dsc
+  c9e7579d8b8e6f56f803595eb99375049b99fd43836c87548b6cf2abd0d62a76 79896 golang-github-danos-encoding_0.12.tar.xz
+golang-github-danos-mgmterror 1:1.11
+  7f6d487f6fd65147fc377ac4bec506ed76d0b9c37fdef4e45d8c6df30c0b1644 944 golang-github-danos-mgmterror_1.11.dsc
+  ca7f892f1ced9d06067f725f7e560c2b00b05a708979cdccf33996aa1dbb71d3 29316 golang-github-danos-mgmterror_1.11.tar.xz
+golang-github-danos-utils 1.10
+  9058d9425baeef46cc885fa5f3d1e3c5044b44f1cda77efa4751798e61ffe761 1845 golang-github-danos-utils_1.10.dsc
+  b142d3875e70dacaaa6f985b6671485483bfbd736c150a712cc6a46de470d8cf 20724 golang-github-danos-utils_1.10.tar.xz
+golang-github-danos-yang 2.14
+  3d28202e4b064a869a8e820863c9ae335b05fc700827ac7c6750bc5ff52439df 1008 golang-github-danos-yang_2.14.dsc
+  ee99074dc3a6f8b850cb1fb2be0045edccd95d211b8945f061f7465f1a7482dc 189644 golang-github-danos-yang_2.14.tar.xz
+golang-github-jsouthworth-objtree 1.0-0vyatta5+nudanos3
+  88a7edd29654d5ff9d9dbb9b2cb9df8b072335d9d627d6dc26e18172d7c310c6 1346 golang-github-jsouthworth-objtree_1.0-0vyatta5+nudanos3.dsc
+  8a74252308ea3d9198d27eae94b909e26e080c218865fc94be3f5e38c4ede16d 10560 golang-github-jsouthworth-objtree_1.0.orig.tar.xz
+  730423c524088173609b8f63b9fd120c3d1acc1c6e97de2b6afb7b2858d22222 6620 golang-github-jsouthworth-objtree_1.0-0vyatta5+nudanos3.debian.tar.xz
+golang-jsouthworth-dyn 1.0.1+nudanos3
+  e47f73d9979f17215bf3b254d7a6cd88342c1c5e62762efcd5381d704403dcce 856 golang-jsouthworth-dyn_1.0.1+nudanos3.dsc
+  be66cd27086e12584b4c39d2f49b549ea914971cb57f0b6ca034ba93d4fcb7fb 8538 golang-jsouthworth-dyn_1.0.1+nudanos3.tar.gz
+golang-jsouthworth-hash 1.0+nudanos3
+  048da84fc4482206f91bfe5937f6d05ad8ddc2442d1ca8e6522b886090a9738c 860 golang-jsouthworth-hash_1.0+nudanos3.dsc
+  4091bcf0ddded5feaed1ec3e867385cf8b67c4ac547d9a9f659feec42f85c310 10811 golang-jsouthworth-hash_1.0+nudanos3.tar.gz
+golang-jsouthworth-immutable 1.0.1+nudanos2
+  117f5838ae45c8dc2eb41ccb8bb76435539376875b831b61a8df523336d645dc 1052 golang-jsouthworth-immutable_1.0.1+nudanos2.dsc
+  d82d024a652208cbe780e1d3af5cdc6ef99d84c5c99e911cd57ef7938732627e 52307 golang-jsouthworth-immutable_1.0.1+nudanos2.tar.gz
+golang-jsouthworth-seq 1.0.1+nudanos2
+  5bedcd64db336ba88b6c0e36170f169764231e7bdd51d56e2ceaa38958188d13 922 golang-jsouthworth-seq_1.0.1+nudanos2.dsc
+  b7612553e77022d124846fc8a77b9d680ef6fe4241de5bdf02bde9f56ed76696 13919 golang-jsouthworth-seq_1.0.1+nudanos2.tar.gz
+golang-jsouthworth-transduce 1.0.1+nudanos3
+  8100e65f3df686a9b546f568659235fe099076a2b4263970e0bdc445bfbe8b02 938 golang-jsouthworth-transduce_1.0.1+nudanos3.dsc
+  5c4101f6800cede98d3402e0333f2c93034859b3beaa76b33db953384ba4b4c0 7105 golang-jsouthworth-transduce_1.0.1+nudanos3.tar.gz
+golang-jsouthworth-try 1.0+nudanos3
+  99d11ad9dccf4196ee99dfd344dfaf0cc3fe3868d637d177d034e27030291d99 876 golang-jsouthworth-try_1.0+nudanos3.dsc
+  452c933df32f19e929cc61b4bc322095ca1b9271dcf35f480af415528624c7db 4065 golang-jsouthworth-try_1.0+nudanos3.tar.gz
+keepalived 1:2.4.3-0nudanos1
+  fcd1bbcafed9ec7cedcea31da6fb0beef29eea82e5f68de46bb8d38aed14582a 1238 keepalived_2.4.3-0nudanos1.dsc
+  931d02f5ad7d35c39fc616a730c05bd7b3876cf6e62bc54fd1de84b7d361c7a7 700776 keepalived_2.4.3.orig.tar.xz
+  3ec55cda4d594ddf0775d0632bf1cc9ef002a8946f31e6ef220ef65960431d0e 50244 keepalived_2.4.3-0nudanos1.debian.tar.xz
+libnss-tacplus 1.0.4-cl5.1.0u11.1+nudanos1
+  c6fadde59811b1e0ead7a70475f7789b363df002b1f0a0ad2463c763e14f40bc 1180 libnss-tacplus_1.0.4-cl5.1.0u11.1+nudanos1.dsc
+  0543094b4f9841f91b48e43be56a702f73edcee578c71eba431ee55d00ecbae4 230200 libnss-tacplus_1.0.4.orig.tar.xz
+  365e07b4eb9f3a0c758e2a72e98de9ae28f2155ffc5f1a7b2c39884f57e266c9 10740 libnss-tacplus_1.0.4-cl5.1.0u11.1+nudanos1.debian.tar.xz
+libpam-tacplus 1.6.1-1danos3+nudanos1
+  98ede04aa8d9b29849c680519140a2bd31bdf2d94cefe3cb47ec4932f6327d2b 1282 libpam-tacplus_1.6.1-1danos3+nudanos1.dsc
+  cf5b1a2da68302ad13b4d745056390af73a77053876445743a690641ea3e7bb5 57696 libpam-tacplus_1.6.1.orig.tar.xz
+  ad54ceca97a3fabdbabae478a0b671eaa0c10b9650e834f166da220f26e71cdb 7172 libpam-tacplus_1.6.1-1danos3+nudanos1.debian.tar.xz
+libtacplus-map 1.0.1-cl5.1.0u9+nudanos1
+  db9f6204a723314ffcd1c7916476b09131da655036f420101778b18f9ec963ad 1172 libtacplus-map_1.0.1-cl5.1.0u9+nudanos1.dsc
+  0f1cdacac8662e108ead27bc45caf8055c614862a564afab43835cc45e6128a9 17300 libtacplus-map_1.0.1.orig.tar.xz
+  597a4f94fc686deef025d011aa6ff516be66ee7a43b631a25125aad68bc5533e 4240 libtacplus-map_1.0.1-cl5.1.0u9+nudanos1.debian.tar.xz
+libzmq-constants-perl 1.04-1vyatta2+nudanos2
+  61baa0e504f89d95a02b66047784ea56981c80314dad6f2227b4bc2a2a6e9b23 1190 libzmq-constants-perl_1.04-1vyatta2+nudanos2.dsc
+  4d18e1eae6d84f3d62ccc78240322b637515131b53d89dea27ba6275a09d214e 21956 libzmq-constants-perl_1.04.orig.tar.xz
+  b656c65a87ecffa73975e744744606a0de4a8ba5eb362d75ebd19796edd36432 1880 libzmq-constants-perl_1.04-1vyatta2+nudanos2.debian.tar.xz
+libzmq-libzmq3-perl 1.19-1vyatta5+nudanos2
+  42358d2ae397c01352852aad37f72b1d16a3b5e69b8bc2187b7ec9a1c15e3793 1488 libzmq-libzmq3-perl_1.19-1vyatta5+nudanos2.dsc
+  569189ddb2f8b69f5d5d05feb9455a14779033ada6eef503c8a1f3ca4e2b5947 51848 libzmq-libzmq3-perl_1.19.orig.tar.xz
+  769221f27cfb7fb55a53e5408461ef87cc828286f3e6e6be2a6272b2ed4a324b 2000 libzmq-libzmq3-perl_1.19-1vyatta5+nudanos2.debian.tar.xz
+lu 1:0.4
+  6134b56f24980f8dadec84a1989370796bb1ec4e9d5bd5d1199a3e9d97a1cf2c 563 lu_0.4.dsc
+  56d6a136d3750eba6b872164a647fe0f033bfac5fa7d5b52aae35dcfe8b69502 8892 lu_0.4.tar.xz
+net-snmp 5.9.5.2+dfsg-3+nudanos1
+  de5272bff94f3c5dd9b60bf811264db2c6174bb5403316374ef6c8533376714d 1756 net-snmp_5.9.5.2+dfsg-3+nudanos1.dsc
+  b359849dd542ac31484046ed6dd754f1202dfb4ca4c7711f638f762c1a84eb7c 3784128 net-snmp_5.9.5.2+dfsg.orig.tar.xz
+  05e8e35415e3c96eba439af1145a623c08bf4f0a27ccde218341b35274c90fac 100776 net-snmp_5.9.5.2+dfsg-3+nudanos1.debian.tar.xz
+netplug 1.2.9.2-5+vyatta11+nudanos2
+  b6c3272124a928c1449f08b8b60f85b3fd4802a4c526711bde9035bbbe993ed0 1028 netplug_1.2.9.2-5+vyatta11+nudanos2.dsc
+  49617db5284be867606e55a1d6d0d2cad0a5c2961db09cfd3ab58d5ca32d0fb3 22144 netplug_1.2.9.2.orig.tar.xz
+  f4dac47788f8f52e6a59ee8f9c4bc893bf41c7e8297489351828caba74decfa0 19112 netplug_1.2.9.2-5+vyatta11+nudanos2.debian.tar.xz
+notifyd 0.1.6
+  467ca246895020b96046b3d849261ebd4e89d339a17fddd088775010f4391372 945 notifyd_0.1.6.dsc
+  0abb8defcc2ffbf0e697221933953ef00e79378498f6f64c4ca1c318f07d4a26 20161 notifyd_0.1.6.tar.gz
+ntpsec 1.2.5+dfsg-1+nudanos1
+  bd94fe6385fc461711ea895bb566b59c5381fd90957a8ec41b358c3176cabcf2 1624 ntpsec_1.2.5+dfsg-1+nudanos1.dsc
+  af0a2e78aeaa5e9c1947e1a3aeadd4bb1beee36ab352141ae955a6a4ab69314c 2327188 ntpsec_1.2.5+dfsg.orig.tar.xz
+  ade81bd4d6680789139378e2bf6446d4fa9bae240bd2cd0c7a50c29f8c67e685 61940 ntpsec_1.2.5+dfsg-1+nudanos1.debian.tar.xz
+opd 1.19
+  b2b509b6fa7abe3408b673db1eab299e6281380df485fad9a4364bfe94f00f87 1648 opd_1.19.dsc
+  4620315161f88bfc31c02ba8bc4909456e9120d607655e9406fb78126717e94c 56088 opd_1.19.tar.xz
+provisiond 2.10
+  b71471718008e5a01939fc4a8cd3b0a2f5f2a2db74ade290eaaa5f46be43b130 842 provisiond_2.10.dsc
+  10caf17a154ef69d2c2194189a05fa02d34e1e64a6f922bf81ac04e41771f529 11556 provisiond_2.10.tar.xz
+tacplusd 1.29
+  c62cb756f0353c1ced964253360b530107f32d8b5c7890f7238f0d7bce1687e1 864 tacplusd_1.29.dsc
+  8b0df4e4c934afdd0c08973a38556a62d00044b972fae1029ea4ea799ced4dbc 43508 tacplusd_1.29.tar.xz
+vci-ephemeral 0.1.6
+  670c68d01be20054fcfd9411b308a21a9466ae2f3642d8e03f3e1f117c6e1136 934 vci-ephemeral_0.1.6.dsc
+  e236e0f869935304ff95fb833ba86f8919bfdaec832fd92be4b1a5efb96f5eab 18294 vci-ephemeral_0.1.6.tar.gz
+vplane-config 2.107
+  18b48bcf5036d063a289fedba4e61260937e5cc4f26b227ad7699f0a1499c1a2 5548 vplane-config_2.107.dsc
+  6a4f4165a42e38f211f19049ca40e4cabb3e184d75f5cc7393071f9fbc3b3930 109484 vplane-config_2.107.tar.xz
+vplane-controller 3.7.2
+  59d554c8f5c18866fd3479a5fc0ae1cde91ba725b247f3f27762326ab9047f71 1756 vplane-controller_3.7.2.dsc
+  0befe4ef8ebb7357dd39400889d58e7a0771a564ce7422da648327fce5d4596b 116048 vplane-controller_3.7.2.tar.xz
+vrf-manager 3.3
+  3def4bc4e79872be729e12d107e3ae4d2c2198ec31221210be76708cf4665423 1042 vrf-manager_3.3.dsc
+  39fbb113bea90940d098945d804fcd5856c07bbae7c9659c57a7908bc73ffbf2 18266 vrf-manager_3.3.tar.gz
+vyatta-bash 1:7
+  dddb0d87d1c21469955438d84d5a417eb9a379cf70f52dd3d91677b39644efb2 630 vyatta-bash_7.dsc
+  6fd342df62e3e36b2c8c6328d11b2a68525e1baa2614c29b31bc55d43a6fc157 7428 vyatta-bash_7.tar.xz
+vyatta-cfg 1.36
+  735faefb5ce1febbec94d08386e711666163d19f4d91c753a7189cf1aab0988f 2306 vyatta-cfg_1.36.dsc
+  82c2988f7ff4fa85e70d0bedd4bb74e75651946b78792cf99d56a983ac6eb3b8 127600 vyatta-cfg_1.36.tar.xz
+vyatta-cfg-system 2.43
+  db82ff49a7c67feae76da95b3368d5855f2cc0aebc010ef60d10cdc0013b346a 3982 vyatta-cfg-system_2.43.dsc
+  7a1e22a1053b861499f3fc4243c4d4f17912bbb169f7bb5dd836c394c6964856 88512 vyatta-cfg-system_2.43.tar.xz
+vyatta-client-ssh 0.14
+  fd63d151e5d9ddbebf03acfe625bfea47b507aa90edc3580e8c28315d819fb74 978 vyatta-client-ssh_0.14.dsc
+  8027c64b5c275e7464a601ed5fdf80a0af4c3e15aad2ea8048f36ff31c855eb1 18472 vyatta-client-ssh_0.14.tar.gz
+vyatta-component-infra 4.15
+  10f7f45522e7f321402af9a6d2613b079fa89649ac95217a488ee704b2b82209 1137 vyatta-component-infra_4.15.dsc
+  63fdb510e053203cf947ce26edacf31935db99ae8b73505c2d6f549fe45ffdb6 53164 vyatta-component-infra_4.15.tar.xz
+vyatta-curl-wrapper 0.11
+  42f39b604d5f4eb073b853a15f4c82b244521ae724b712b87510f7f8ae85da28 783 vyatta-curl-wrapper_0.11.dsc
+  a509da8c8b4330505bc0ca35608f630635294466f00d3fd9f072dd535649744c 9782 vyatta-curl-wrapper_0.11.tar.gz
+vyatta-dataplane 3.14.26
+  4fc92cb041f4166d88c2c81723860e4a7ed5e7ecbcde14f5ac5eb2149472e75a 3520 vyatta-dataplane_3.14.26.dsc
+  230738a075e89417d9b63190fa40be82e45a33f9fb1c7678692d1730639c9b6c 1611400 vyatta-dataplane_3.14.26.tar.xz
+vyatta-debian-pam-configs-config 1.13
+  3adffaf6ce2e9bc464b335273b97c34bef3704a893326df77bd3feb854c3bf0f 808 vyatta-debian-pam-configs-config_1.13.dsc
+  ccc389f42ad3c3885e48d72e944021c90507a4aede1717b687eb219d6da180bc 12960 vyatta-debian-pam-configs-config_1.13.tar.xz
+vyatta-debian-passwd-config 1.4
+  6e8d0ea3970917bbe56b8146f55ea9aa9ad66604abcd0b7c7a2661ae5ec2f710 752 vyatta-debian-passwd-config_1.4.dsc
+  c926f22b6afa0b2f81a98690ab3f56c886a96028487e01b531cfe5aa7acc68b5 9337 vyatta-debian-passwd-config_1.4.tar.gz
+vyatta-debian-ssh-server-config 1.6
+  3d17c90b3a3aba97e7f3d90cff6701875c5dcbfeb90c22889ee0cfa336d75e7e 793 vyatta-debian-ssh-server-config_1.6.dsc
+  52a2f6af484fb67893ddf6c8629354a37058ff308d95f7a1258f9f1fa6a3df7f 8160 vyatta-debian-ssh-server-config_1.6.tar.xz
+vyatta-debian-system-config 1.24
+  57aa891205518cfc1c3500cc5da540eb451ea6789296bf2f49dc48e44e96af05 878 vyatta-debian-system-config_1.24.dsc
+  aa2716fc4eeba59f146931a16ddd63d9edbf45008d0ae74398f13f78202a7efe 3936 vyatta-debian-system-config_1.24.tar.xz
+vyatta-debian-systemd-config 6
+  962bb12071ed16925b6d795d6939c6af48fea7b76f7ce0a115a59e364fabcdf5 752 vyatta-debian-systemd-config_6.dsc
+  a5e0a44800e0a8d575894356796d25f4e3d5a86681b493f9cb5e32f5a4114ffc 1869 vyatta-debian-systemd-config_6.tar.gz
+vyatta-interfaces 2.11
+  2c0c10efbe0e3113f10ee26c240cf8be6d6d498958617409812985e784eae4c6 5805 vyatta-interfaces_2.11.dsc
+  af0b025dab49ba696af5ac4d895c3db3c7d50816d8acb82976ace4f50916d606 119744 vyatta-interfaces_2.11.tar.xz
+vyatta-kernel-forwarding 0.6
+  3283136421c3e47eb14ee1adf3402c6613fd59d24cfde59d2b80f6f7172d6a87 865 vyatta-kernel-forwarding_0.6.dsc
+  c1c2d64cc942a060091a50b28a35d96ba396e71d41fda0eaae4b26cb2820ca25 10016 vyatta-kernel-forwarding_0.6.tar.xz
+vyatta-login 2.46
+  f86986f04acb2e910d8e2fc1e72647e0296847103b455a6c91239c13384b911c 1707 vyatta-login_2.46.dsc
+  c0aac591e7d0b6569f6e0757ff7df836ce17cf4f579b8ef6580311adac8c4c23 56336 vyatta-login_2.46.tar.xz
+vyatta-mibs-misc 0.18
+  0b3959b1a2c81a3e173cef0a21a2b58c7ebd04c6cfed7f28f9561a17fc2a676d 765 vyatta-mibs-misc_0.18.dsc
+  d0502599149fe626f8841bf62017e970abf1871585f8da36a041d39e922dbf9d 146036 vyatta-mibs-misc_0.18.tar.xz
+vyatta-op 2.21
+  78a0b9ee5dc31b9c720cd5ffa3bfbba81ad1cf485ddd87a61a7ce24b5155c063 3141 vyatta-op_2.21.dsc
+  e792fafd31da564c50109999837a5005e379ceea58bb577cc5c624965670b19c 48829 vyatta-op_2.21.tar.gz
+vyatta-platform 2.21
+  29b4bbee2384cf3197c7ab3e18623a88eafd4a05d6c8a5340a43f96e76598d17 1095 vyatta-platform_2.21.dsc
+  658b3ae23a53c66cc5237b66936c21d6d90b7ab5c08357e0812db2f5ecb8f166 29380 vyatta-platform_2.21.tar.xz
+vyatta-security-vpn 2.15
+  c32ad9f64b1d1814d98c2faccdffff4013eccf48653e31add6f7e21c012ce8a6 3250 vyatta-security-vpn_2.15.dsc
+  dce0c2345d5536ca16abb38b9a573e5faa2c9f0393d1d60800bad46aafe9cdc7 137872 vyatta-security-vpn_2.15.tar.xz
+vyatta-service-dns 1.17
+  5f917143721049d867f3fd77aa47ec96d0c75401df96d5bf4b223ff72fc63fd0 1279 vyatta-service-dns_1.17.dsc
+  421b5deebf1a846f2604e092670915a48a06960c0d827747246567a4b034e31f 59352 vyatta-service-dns_1.17.tar.xz
+vyatta-service-ntp 0.24
+  605f10863f74f74c810e3eb0fdb4255fc10c0e68ddf777bd54cd2214dfe5929f 923 vyatta-service-ntp_0.24.dsc
+  9324623bb72c6a735f139058ff5edc5b7d05c2f8e611af03a427498b3fa681db 17588 vyatta-service-ntp_0.24.tar.xz
+vyatta-service-portmonitor 3.9
+  63a7f709029a692c9405b60008ec02cadd38078a2ea9c4a05a7b3a1dcceda7f2 1000 vyatta-service-portmonitor_3.9.dsc
+  2de6105eb45c9f2d05bccecba33fc38b14ee55579c14c2885ac47f0ee252d9f9 21288 vyatta-service-portmonitor_3.9.tar.gz
+vyatta-service-snmp 0.55
+  16c81a071f34ca3164720ae4e4e54c42645da9efc4d28db914c54ecd0850eb01 1363 vyatta-service-snmp_0.55.dsc
+  68a732f8870266c9029613e342def8dd5bcf9135ab7c849ed734290c442cbdbf 102288 vyatta-service-snmp_0.55.tar.gz
+vyatta-service-ssh 0.26
+  cc9c5dd67a7ff8fc4d08f4ea1eb81b4a07308575899e977621555786e22541b1 913 vyatta-service-ssh_0.26.dsc
+  a8fb2013cf053b0339a9805ed5459b3485d0ebecc2263a69ae361b74e24d7160 19488 vyatta-service-ssh_0.26.tar.xz
+vyatta-service-telnet 1.13
+  44567cc8e045e027faae24068e45e6e2843b33016c577dad91a3e80ba4564b02 1050 vyatta-service-telnet_1.13.dsc
+  29ba08759ebf1b37c7bdb17f3d5685d72aaa8c74274ee07630e71220e49f9c58 15613 vyatta-service-telnet_1.13.tar.gz
+vyatta-sssd 0.56
+  9b981cd1a3e5ede1835ee4cf9475402da1b2f4f6bc2ee20312674ec202adba34 947 vyatta-sssd_0.56.dsc
+  b70caff83ff194643390c02f8c3f6e9c830354885fbdd349e6daf4db78f7e7cb 26804 vyatta-sssd_0.56.tar.xz
+vyatta-syslog 1.27
+  421d40ccd905f96e9e94e7acc033f679e9585122715ac3473d9321b2e280af6c 1938 vyatta-syslog_1.27.dsc
+  044a5a98c9f99748b042031c9e46e9391fcd6e2575153015884e6e315e59d4d3 44568 vyatta-syslog_1.27.tar.xz
+vyatta-tacacs 1.37
+  0bb2ce55e56399815f890faec3190a0403dba944efada9b353b7b86c9052ff38 1385 vyatta-tacacs_1.37.dsc
+  0def7c49242d7db64707fe662c554b08c82b02748ddfdde77f9fe88fbdeecb67 31799 vyatta-tacacs_1.37.tar.gz
+vyatta-util 0.31
+  b4509a438ab7277c63b9a0fb779710921cef6158c86b005f7262effa04a29f75 809 vyatta-util_0.31.dsc
+  253082e2cb2f96f8d15cd0397973ab61087d974a5c54b2199acc02b99ff2d4b6 19926 vyatta-util_0.31.tar.gz
+vyatta-vrrp 3.10
+  12fa5f41687104e15ddf4766fb4f98745a3a108594e6ac265aa90e75f35386ee 3285 vyatta-vrrp_3.10.dsc
+  097a4622e15175c450b000b9dd9df1118245c186cfe2184c6ea266418806b88f 78136 vyatta-vrrp_3.10.tar.xz
