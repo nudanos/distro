@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run inside a disposable Arch base-devel container with the recipes at /recipes.
 set -euo pipefail
-pacman -Syu --needed --noconfirm uriparser jansson perl python python-crypt_r chrpath swig cmake
+pacman -Syu --needed --noconfirm uriparser jansson perl perl-json python python-crypt_r chrpath swig cmake
 useradd --create-home builder
 for name in vyatta-util vyatta-cfgclient pam-vyatta-passwd; do
     dir="/home/builder/$name"
