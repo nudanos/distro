@@ -1,7 +1,7 @@
 pkgbase=nudanos-configd-binaries
 pkgname=(nudanos-configd-binaries nudanos-configd-service)
 pkgver=2.18
-pkgrel=2
+pkgrel=3
 pkgdesc='NuDanOS configd and configuration provider executables'
 arch=('x86_64')
 url='https://github.com/nudanos/configd'
@@ -99,6 +99,7 @@ package_nudanos-configd-service() {
     install -d "$pkgdir/usr/share/dbus-1" "$pkgdir/etc/vci/bus.d" "$pkgdir/etc/vyatta" \
         "$pkgdir/etc/commit/pre-hooks.d" "$pkgdir/etc/commit/post-hooks.d"
     sed -e 's|<user>messagebus</user>|<user>dbus</user>|' \
+        -e 's|/usr/lib/dbus-1.0/dbus-daemon-launch-helper|/usr/lib/dbus-daemon-launch-helper|' \
         -e 's|/usr/share/dbus-1/system-services|/usr/share/vci/dbus-services|' \
         -e 's|<includedir>system.d</includedir>|<includedir>/usr/share/vci/bus.d</includedir>|' \
         -e '/<allow own="net.vyatta.configd"\/>/d' "$danos/vci/vcidbus/vyatta-vci-bus.conf" \
@@ -107,6 +108,12 @@ package_nudanos-configd-service() {
     for name in service socket; do
         install -Dm644 "$danos/vci/debian/vyatta-vci-bus.vyatta-vci-bus.$name" "$units/vyatta-vci-bus.$name"
     done
+    # The stock launch helper reads system.conf to resolve an activation name.
+    # Give only the VCI unit and its children the private bus configuration there.
+    install -d "$units/vyatta-vci-bus.service.d"
+    printf '%s\n' '[Service]' \
+        'BindReadOnlyPaths=/usr/share/dbus-1/vyatta-vci-bus.conf:/usr/share/dbus-1/system.conf' \
+        > "$units/vyatta-vci-bus.service.d/activation.conf"
     install -m644 "$danos/configd/debian/configd.service" "$units/configd.service"
     install -m644 "$srcdir/configd.socket" "$units/configd.socket"
     install -d "$units/configd.service.d"

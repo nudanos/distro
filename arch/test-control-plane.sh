@@ -9,6 +9,8 @@ pacman -U --noconfirm "$dir"/nudanos-configd-binaries-[0-9]*-x86_64.pkg.tar.zst 
     "$dir"/nudanos-configd-service-[0-9]*-x86_64.pkg.tar.zst
 pacman -Qkk nudanos-configd-binaries nudanos-configd-service
 pacman -Qo /usr/lib/systemd/system/configd.socket
+test -x /usr/lib/dbus-daemon-launch-helper
+grep -Fq '<servicehelper>/usr/lib/dbus-daemon-launch-helper</servicehelper>' /usr/share/dbus-1/vyatta-vci-bus.conf
 systemd-tmpfiles --create /usr/lib/tmpfiles.d/nudanos-configd.conf
 test "$(stat -c '%a:%U:%G' /run/vyatta/configd)" = 750:root:vyattacfg
 id -nG configd | tr ' ' '\n' | grep -Fx vyattacfg
