@@ -14,3 +14,5 @@ On December 1, 2026, the package built in a native Arch VM. All 60 upstream vali
 The reference for this port is the accepted Debian image `1.0~20261118.4`. Its signed repository's binary and source indexes are pinned in [candidate-inputs.py](candidate-inputs.py). Run `python candidate-inputs.py DIRECTORY` against its uncompressed `Packages` and `Sources` files to reproduce [the dependency inventory](candidate-inputs.txt). It records candidate runtime dependency expressions and declared build inputs, including external Debian package names. Each Arch recipe selects native providers for the subset it implements. The 32 files in the candidate utility source archive matched the pinned GitHub source in bytes and executable permissions.
 
 The Arch configd service, PAM integration and sandbox still require native package and system tests.
+
+The experimental `vyatta-cfgclient` recipe targets the C library and the Python and Perl bindings from cfg 1.36. Its upstream archive matches all 167 candidate source files and executable bits. Native build and installed-import verification are pending.

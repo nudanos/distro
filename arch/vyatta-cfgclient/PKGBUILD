@@ -1,0 +1,43 @@
+pkgname=vyatta-cfgclient
+pkgver=1.36
+pkgrel=1
+pkgdesc='NuDanOS configuration client library and native Python and Perl bindings'
+arch=('x86_64')
+url='https://github.com/nudanos/vyatta-cfg'
+license=('LGPL-2.1-only')
+depends=('glibc' 'gcc-libs' 'jansson' 'perl' 'python' 'uriparser' 'vyatta-util')
+makedepends=('chrpath' 'cpputest' 'swig')
+_commit=5ad5a8649b3fd02a304483c50cd6afed6542b23e
+source=("vyatta-cfg-$_commit.tar.gz::https://codeload.github.com/nudanos/vyatta-cfg/tar.gz/$_commit")
+sha256sums=('fad392aee05c9e3b151068d170cce0cc0cf45ded62c319cee19dba78823e1b74')
+
+prepare() {
+    cd "vyatta-cfg-$_commit"
+    autoreconf -fi
+}
+
+build() {
+    cd "vyatta-cfg-$_commit"
+    ./configure --prefix=/opt/vyatta --libdir=/usr/lib --includedir=/usr/include
+    make src/libvyatta-config.la src/client/python3/libCfgClient.la src/client/perl/libCfgClientPerl.la
+}
+
+check() {
+    cd "vyatta-cfg-$_commit"
+    make -C cpputest check
+}
+
+package() {
+    cd "vyatta-cfg-$_commit"
+    local py_dir perl_dir
+    py_dir=$(python -c "import sysconfig; print(sysconfig.get_path('platlib'))")
+    perl_dir=$(perl -MConfig -e 'print $Config{vendorarch}')
+    install -d "$pkgdir/usr/lib"
+    ./libtool --mode=install install -c src/libvyatta-config.la "$pkgdir/usr/lib/"
+    make DESTDIR="$pkgdir" install-vclincHEADERS
+    install -Dm644 src/client/python3/configd.py "$pkgdir$py_dir/vyatta/configd.py"
+    install -Dm755 src/client/python3/.libs/libCfgClient.so.1.0.0 "$pkgdir$py_dir/vyatta/_configd.so"
+    install -Dm644 src/client/perl/Configd.pm "$pkgdir$perl_dir/Vyatta/Configd.pm"
+    install -Dm755 src/client/perl/.libs/libCfgClientPerl.so.1.0.0 "$pkgdir$perl_dir/auto/Vyatta/Configd/Configd.so"
+    chrpath -d "$pkgdir$py_dir/vyatta/_configd.so" "$pkgdir$perl_dir/auto/Vyatta/Configd/Configd.so"
+}
