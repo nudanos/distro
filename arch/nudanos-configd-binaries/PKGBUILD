@@ -8,7 +8,7 @@ license=('GPL-2.0-only' 'MPL-2.0' 'BSD-3-Clause' 'MIT' 'Apache-2.0')
 depends=('glibc' 'audit')
 makedepends=('go')
 source=('sources.tsv')
-sha256sums=('c21dea4d3d613fbc1eb8a7d470204db2d697ce5658262f53560a8faa9e056acb')
+sha256sums=('73558c5ec5b7bf22bb0e644ded271f24f39e53627aa7753aae9d7ba8813eba16')
 while read -r repo ref import_path digest; do
     file="${repo//\//-}-$ref.tar.gz"
     source+=("$file::https://codeload.github.com/$repo/tar.gz/$ref")
@@ -46,6 +46,8 @@ _go_env() {
 build() {
     _go_env
     mkdir -p "$srcdir/bin"
+    go build -o "$srcdir/bin/goyacc" golang.org/x/tools/cmd/goyacc
+    PATH="$srcdir/bin:$PATH" go generate github.com/danos/yang/xpath/grammars/...
     go build -o "$srcdir/bin/" github.com/danos/configd/cmd/... \
         github.com/danos/provisiond/cmd/... github.com/danos/notifyd/cmd/... \
         github.com/danos/ephemera/cmd/...

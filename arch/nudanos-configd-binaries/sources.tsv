@@ -24,3 +24,4 @@ go-ini/ini	v1.67.0	github.com/go-ini/ini	06ba51234140118d1b6064f1817aa89cc971c6e
 golang/crypto	v0.25.0	golang.org/x/crypto	44619ce0bc1901464e14925487f5152b850b50e214cc12021dbe177f22444749
 golang/sys	v0.22.0	golang.org/x/sys	b5a84a20ff327803ed47aefd837a3264d511b3f644017cb8e050ff1f5bd22471
 golang/term	v0.22.0	golang.org/x/term	12263f0da55447aa51fb5d5bef6ca12e37bf2058db6c625e498d06e462fca79e
+golang/tools	v0.22.0	golang.org/x/tools	ae80020fa6994e1e112478eb4fc3aefcf9b21500c6e2ef5c5b3bdbb3f8943f13
