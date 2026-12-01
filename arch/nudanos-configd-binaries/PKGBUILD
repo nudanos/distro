@@ -5,7 +5,7 @@ pkgdesc='NuDanOS configd and configuration provider executables'
 arch=('x86_64')
 url='https://github.com/nudanos/configd'
 license=('GPL-2.0-only' 'MPL-2.0' 'BSD-3-Clause' 'MIT' 'Apache-2.0')
-depends=('glibc' 'audit')
+depends=('glibc' 'audit' 'run-parts')
 makedepends=('go')
 source=('sources.tsv')
 sha256sums=('73558c5ec5b7bf22bb0e644ded271f24f39e53627aa7753aae9d7ba8813eba16')
@@ -55,13 +55,13 @@ build() {
 
 check() {
     _go_env
-    go test -count=1 github.com/danos/configd/... github.com/danos/provisiond/... \
-        github.com/danos/notifyd/... github.com/danos/ephemera/...
+    go test -count=1 github.com/danos/configd/... github.com/danos/provisiond/... github.com/danos/ephemera/...
+    go test -v -count=1 -timeout=2m github.com/danos/notifyd/...
 }
 
 package() {
     local name
-    for name in configd provisiond notifyd args2cpath callrpc cfgcli cfgcmds cfgdbg \
+    for name in configd provisiond args2cpath callrpc cfgcli cfgcmds cfgdbg \
         cfgdiff cfgparse cfgread configdcaps gettree normalize platform-setup \
         yang2path yang2rev yangc yanggraph; do
         install -Dm755 "$srcdir/bin/$name" "$pkgdir/usr/bin/$name"
@@ -70,5 +70,8 @@ package() {
         install -Dm755 "$srcdir/bin/$name" "$pkgdir/usr/lib/vci/ephemera/bin/$name"
     done
     install -Dm755 "$srcdir/bin/featcaps" "$pkgdir/opt/vyatta/bin/featcaps"
+    install -Dm755 "$srcdir/bin/notifyd" "$pkgdir/usr/lib/vci/notify/bin/notifyd"
     install -Dm755 "$srcdir/bin/cfgcli-args-encoder" "$pkgdir/usr/lib/cfgcli/bin/cfgcli-args-encoder"
+    install -Dm644 "$srcdir/gopath/src/github.com/danos/configd/cmd/cfgcli/scripts/cfgcli-args-encoder" \
+        "$pkgdir/usr/lib/cfgcli/cfgcli-args-encoder"
 }
