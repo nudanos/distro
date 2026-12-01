@@ -19,7 +19,10 @@ prepare() {
 build() {
     cd "vyatta-cfg-$_commit"
     ./configure --prefix=/opt/vyatta --libdir=/usr/lib --includedir=/usr/include
-    make src/libvyatta-config.la src/client/python3/libCfgClient.la src/client/perl/libCfgClientPerl.la
+    make src/libvyatta-config.la src/client/python3/libCfgClient.la
+    local perl_core
+    perl_core=$(perl -MConfig -e 'print "$Config{archlibexp}/CORE"')
+    make LDFLAGS="$LDFLAGS -L$perl_core" src/client/perl/libCfgClientPerl.la
 }
 
 check() {
