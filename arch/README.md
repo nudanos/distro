@@ -15,4 +15,6 @@ The reference for this port is the accepted Debian image `1.0~20261118.4`. Its s
 
 The Arch configd service, PAM integration and sandbox still require native package and system tests.
 
-The experimental `vyatta-cfgclient` recipe targets the C library and the Python and Perl bindings from cfg 1.36. Its upstream archive matches all 167 candidate source files and executable bits. Native build and installed-import verification are pending.
+`vyatta-cfgclient` builds the C library and the Python and Perl bindings from cfg 1.36. Its upstream archive matches all 167 candidate source files and executable bits. `pam-vyatta-passwd` builds the 2.46 module against the real cfg client. All 107 files from the candidate login source matched its pinned upstream archive.
+
+Clean Arch package CI built and installed all three packages, ran both cfg CppUTest executables and loaded the installed Python, Perl and PAM modules. The run used an Arch userspace on a GitHub-hosted Linux runner. The separate full Arch VM passed six RPC tests, ten autosave tests and all fourteen persistence tests, including the ownership case run as root. [Arch package check](https://github.com/nudanos/distro/actions/runs/46705470917)

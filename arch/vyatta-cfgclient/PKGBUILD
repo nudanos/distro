@@ -1,4 +1,5 @@
-pkgname=vyatta-cfgclient
+pkgbase=vyatta-cfgclient
+pkgname=(vyatta-cfgclient vyatta-cstore)
 pkgver=1.36
 pkgrel=1
 pkgdesc='NuDanOS configuration client library and native Python and Perl bindings'
@@ -25,10 +26,13 @@ build() {
     cpputest_CFLAGS="-I$srcdir/cpputest-4.0/include" \
     cpputest_LIBS="-L$srcdir/cpputest-build/lib -lCppUTestExt -lCppUTest" \
         ./configure --prefix=/opt/vyatta --libdir=/usr/lib --includedir=/usr/include
-    make src/libvyatta-config.la src/client/python3/libCfgClient.la
+    make src/libvyatta-config.la src/client/python3/libCfgClient.la src/libvyatta-cstore-compat.la src/my_cli_shell_api
     local perl_core
     perl_core=$(perl -MConfig -e 'print "$Config{archlibexp}/CORE"')
     make LDFLAGS="$LDFLAGS -L$perl_core" src/client/perl/libCfgClientPerl.la
+    cd perl_dmod/Cstore
+    perl Makefile.PL
+    make
 }
 
 check() {
@@ -41,9 +45,10 @@ check() {
         -DCMAKE_ARCHIVE_OUTPUT_DIRECTORY="$test_build/lib"
     cmake --build "$test_build" --parallel 2
     make -C cpputest check CPPFLAGS="$CPPFLAGS -I$srcdir/cpputest-4.0/include"
+    LD_LIBRARY_PATH="$PWD/src/.libs" make -C perl_dmod/Cstore test
 }
 
-package() {
+package_vyatta-cfgclient() {
     cd "vyatta-cfg-$_commit"
     local py_dir perl_dir
     py_dir=$(python -c "import sysconfig; print(sysconfig.get_path('platlib'))")
@@ -56,4 +61,20 @@ package() {
     install -Dm644 src/client/perl/Configd.pm "$pkgdir$perl_dir/Vyatta/Configd.pm"
     install -Dm755 src/client/perl/.libs/libCfgClientPerl.so.1.0.0 "$pkgdir$perl_dir/auto/Vyatta/Configd/Configd.so"
     chrpath -d "$pkgdir$py_dir/vyatta/_configd.so" "$pkgdir$perl_dir/auto/Vyatta/Configd/Configd.so"
+}
+
+package_vyatta-cstore() {
+    pkgdesc='NuDanOS legacy configuration store and cli-shell-api'
+    depends=('glibc' 'gcc-libs' 'jansson' 'perl' 'uriparser' 'vyatta-cfgclient' 'vyatta-util')
+    cd "vyatta-cfg-$_commit"
+    local perl_dir
+    perl_dir=$(perl -MConfig -e 'print $Config{vendorarch}')
+    install -d "$pkgdir/usr/lib" "$pkgdir/usr/bin" "$pkgdir/opt/vyatta/sbin"
+    ./libtool --mode=install install -c src/libvyatta-cstore-compat.la "$pkgdir/usr/lib/"
+    ./libtool --mode=install install -c src/my_cli_shell_api "$pkgdir/opt/vyatta/sbin/"
+    ln -s /opt/vyatta/sbin/my_cli_shell_api "$pkgdir/usr/bin/cli-shell-api"
+    make DESTDIR="$pkgdir" install-vincludeHEADERS
+    install -Dm644 perl_dmod/Cstore/blib/lib/Cstore.pm "$pkgdir$perl_dir/Cstore.pm"
+    install -Dm755 perl_dmod/Cstore/blib/arch/auto/Cstore/Cstore.so "$pkgdir$perl_dir/auto/Cstore/Cstore.so"
+    chrpath -d "$pkgdir$perl_dir/auto/Cstore/Cstore.so"
 }
