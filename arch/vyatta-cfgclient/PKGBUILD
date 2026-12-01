@@ -26,10 +26,11 @@ build() {
     cpputest_CFLAGS="-I$srcdir/cpputest-4.0/include" \
     cpputest_LIBS="-L$srcdir/cpputest-build/lib -lCppUTestExt -lCppUTest" \
         ./configure --prefix=/opt/vyatta --libdir=/usr/lib --includedir=/usr/include
-    make src/libvyatta-config.la src/client/python3/libCfgClient.la src/libvyatta-cstore-compat.la src/my_cli_shell_api
     local perl_core
     perl_core=$(perl -MConfig -e 'print "$Config{archlibexp}/CORE"')
-    make LDFLAGS="$LDFLAGS -L$perl_core" src/client/perl/libCfgClientPerl.la
+    make LDFLAGS="$LDFLAGS -L$perl_core" src/libvyatta-config.la \
+        src/client/python3/libCfgClient.la src/client/perl/libCfgClientPerl.la \
+        src/libvyatta-cstore-compat.la src/my_cli_shell_api
     cd perl_dmod/Cstore
     perl Makefile.PL
     make

@@ -3,7 +3,7 @@
 set -euo pipefail
 pacman -Syu --needed --noconfirm uriparser jansson perl perl-json python python-crypt_r chrpath swig cmake
 useradd --create-home builder
-for name in vyatta-util vyatta-cfgclient pam-vyatta-passwd; do
+for name in vyatta-util vyatta-cfgclient pam-vyatta-passwd lu; do
     dir="/home/builder/$name"
     install -d -o builder -g builder "$dir"
     cp -R "/recipes/$name/." "$dir/"
@@ -24,4 +24,5 @@ perl -MVyatta::Configd -e 'die unless Vyatta::Configd::Client->can("new")'
 pacman -Qkk vyatta-cstore
 perl -MCstore -e 1
 test "$(cli-shell-api getPreCommitHookDir)" = /etc/commit/pre-hooks.d
+test "$(stat -c '%u:%g:%a' /opt/vyatta/sbin/lu)" = 0:0:755
 python -c 'import ctypes; m = ctypes.CDLL("/usr/lib/security/pam_vyatta_passwd.so"); assert m.pam_sm_chauthtok'

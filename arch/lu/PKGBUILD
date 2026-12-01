@@ -1,0 +1,22 @@
+pkgname=lu
+epoch=1
+pkgver=0.4
+pkgrel=1
+pkgdesc='NuDanOS service identity helper'
+arch=('x86_64')
+url='https://github.com/nudanos/lu'
+license=('GPL-2.0-only')
+depends=('glibc')
+_commit=e281a6b650ab0364c3210d5eee00d8fe9c962ab3
+source=("lu-$_commit.tar.gz::https://codeload.github.com/nudanos/lu/tar.gz/$_commit")
+sha256sums=('759025a39ae377e6413a55ece83e6f484f64d8736a241eb5609b92e7c81ec51b')
+
+build() {
+    cd "lu-$_commit"
+    make
+}
+
+package() {
+    cd "lu-$_commit"
+    make DESTDIR="$pkgdir" PREFIX=/opt/vyatta install
+}
