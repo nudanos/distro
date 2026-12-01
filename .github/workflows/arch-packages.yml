@@ -1,0 +1,22 @@
+name: Native Arch packages
+on:
+  push:
+    branches: [main, revival/native-arch-packages]
+    paths: ['arch/**', '.github/workflows/arch-packages.yml']
+  pull_request:
+    paths: ['arch/**', '.github/workflows/arch-packages.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build, install and load packages in Arch userspace
+        run: |
+          docker run --rm -v "$PWD/arch:/recipes:ro" archlinux:base-devel bash /recipes/test-packages.sh

@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Run inside a disposable Arch base-devel container with the recipes at /recipes.
+set -euo pipefail
+pacman -Syu --needed --noconfirm uriparser jansson perl python chrpath cpputest swig
+useradd --create-home builder
+for name in vyatta-util vyatta-cfgclient; do
+    dir="/home/builder/$name"
+    install -d -o builder -g builder "$dir"
+    cp -R "/recipes/$name/." "$dir/"
+    runuser -u builder -- bash -c 'cd "$1" && MAKEFLAGS=-j2 makepkg --noconfirm' _ "$dir"
+    pacman -U --noconfirm "$dir/$name"-[0-9]*-x86_64.pkg.tar.zst
+    pacman -Qkk "$name"
+done
+/opt/vyatta/sbin/vyatta-validate-type -q ipv4 192.0.2.1
+if /opt/vyatta/sbin/vyatta-validate-type -q ipv4 999.0.2.1; then
+    exit 1
+fi
+python -c 'from vyatta import configd; assert configd.Client'
+perl -MVyatta::Configd -e 'die unless Vyatta::Configd::Client->can("new")'
