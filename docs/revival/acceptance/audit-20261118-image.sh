@@ -39,6 +39,13 @@ check /usr/bin/crontab "0:$crontab:2755"
 check /opt/vyatta/sbin/vyatta-password-rpc 0:0:755
 check /opt/vyatta/sbin/vyatta_password_persistence.py 0:0:644
 sha256sum "$root"/opt/vyatta/sbin/{vyatta-password-rpc,vyatta_password_persistence.py}
+if [ "${2:-}" = 5.57 ]; then
+    generator=/usr/lib/systemd/system-generators/vyatta-image-mounts-generator
+    check "$generator" 0:0:755
+    test "$(dpkg-query --admindir="$root/var/lib/dpkg" -W -f='${Version}' vyatta-image-tools)" = 5.57
+    echo "c37ca9b905f32a8fa7e206b8bc5619f5d2f159ca02e2caf4e7e64bd8c7d00e31  $root$generator" |
+        sha256sum -c
+fi
 test -z "$(find "$root/etc" -xdev -type d -gid 0 -perm -0020 -printf '%P\n')"
 test -z "$(dpkg --root="$root" --audit)"
 dpkg-query --admindir="$root/var/lib/dpkg" -W -f='${Package} ${Version} ${db:Status-Status}\n' \
