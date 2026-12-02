@@ -1,14 +1,19 @@
 pkgname=nudanos-login-rpc
 pkgver=2.46
-pkgrel=1
+pkgrel=2
 pkgdesc='NuDanOS password verification and renewal RPC handler'
 arch=('any')
 url='https://github.com/nudanos/vyatta-login'
 license=('GPL-2.0-only')
 depends=('python-crypt_r' 'vyatta-cfgclient')
 _commit=7dc1a7941ed92ebcb2827a124a3333de6d13a314
-source=("vyatta-login-$_commit.tar.gz::https://codeload.github.com/nudanos/vyatta-login/tar.gz/$_commit")
-sha256sums=('3e26a0b76cb06796c8652e581d695578db6eb7f147d6fc7bb0f52df6420bf1c3')
+source=("vyatta-login-$_commit.tar.gz::https://codeload.github.com/nudanos/vyatta-login/tar.gz/$_commit" 'saved-tree.patch')
+sha256sums=('3e26a0b76cb06796c8652e581d695578db6eb7f147d6fc7bb0f52df6420bf1c3'
+            'b3e2578b850e69ae6004bbb186cb67568fc309203e0a1d601dfb73c843f76c97')
+
+prepare() {
+    patch -d "vyatta-login-$_commit" -p1 < "$srcdir/saved-tree.patch"
+}
 
 check() {
     cd "vyatta-login-$_commit"

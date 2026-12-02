@@ -1,0 +1,21 @@
+pkgname=nudanos-password-store
+pkgver=1
+pkgrel=1
+pkgdesc='Startup datastore for the opt-in Arch local password model'
+arch=('any')
+license=('GPL-2.0-only')
+url='https://github.com/nudanos/distro'
+depends=('nudanos-local-password-model' 'nudanos-login-rpc>=2.46-2' 'perl')
+source=('password-store.py' 'yang.conf' 'password-store.conf'
+        'vyatta_current_conf_ver.pl::https://raw.githubusercontent.com/nudanos/vyatta-config-migrate/e657ae9fdfb65655b114860f0da4733fa4e2cac0/scripts/vyatta_current_conf_ver.pl')
+sha256sums=('94ea98d2f89a79763317692d61f93019700f3df939ea653c1299aaeee4b25ee9'
+            '1f67866889e228deb24fc0946489d66a99a8e3e945f918553a3b3117101b6773'
+            '30271ab74b224232bc2d9ed2a4616669d42dee94d988e3d6d92b1ea005ac1f90'
+            '5c6afc0feb1b95d57e20cf503290eb1282bfd7c65bd5d18e80aaad8bcb47e656')
+
+package() {
+    install -Dm755 "$srcdir/password-store.py" "$pkgdir/usr/lib/nudanos/local-password/password-store.py"
+    install -Dm644 -t "$pkgdir/usr/share/nudanos/local-password/store" "$srcdir/yang.conf" "$srcdir/password-store.conf"
+    install -Dm755 "$srcdir/vyatta_current_conf_ver.pl" "$pkgdir/opt/vyatta/sbin/vyatta_current_conf_ver.pl"
+    install -d "$pkgdir/opt/vyatta/etc/config-migrate/current"
+}

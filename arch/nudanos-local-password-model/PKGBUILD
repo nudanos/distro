@@ -1,0 +1,38 @@
+pkgname=nudanos-local-password-model
+pkgver=2.46
+pkgrel=1
+pkgdesc='Opt-in configd model for enrolled local password renewal'
+arch=('any')
+url='https://github.com/nudanos/vyatta-login'
+license=('GPL-2.0-only' 'BSD-3-Clause')
+depends=('nudanos-login-rpc' 'nudanos-configd-service' 'shadow' 'glibc')
+_login=7dc1a7941ed92ebcb2827a124a3333de6d13a314
+_cfg=5ad5a8649b3fd02a304483c50cd6afed6542b23e
+_configd=a58fbcb3afe23aa5867dcca2d1b34e2c4064a51e
+source=("vyatta-login-$_login.tar.gz::https://codeload.github.com/nudanos/vyatta-login/tar.gz/$_login"
+        "vyatta-cfg-$_cfg.tar.gz::https://codeload.github.com/nudanos/vyatta-cfg/tar.gz/$_cfg"
+        "configd-$_configd.tar.gz::https://codeload.github.com/nudanos/configd/tar.gz/$_configd"
+        'password_hook.py' 'stage_models.py' 'check_model.py')
+sha256sums=('3e26a0b76cb06796c8652e581d695578db6eb7f147d6fc7bb0f52df6420bf1c3'
+            'fad392aee05c9e3b151068d170cce0cc0cf45ded62c319cee19dba78823e1b74'
+            '6b16f9c883b10bb522e1fcee8e1a72b59129c80f956a626de9bdc9e6a7723405'
+            '76e515fc250f60de5100a39f4f9e668295e5b1751f2401dd9fd40df74b18f7fd'
+            '25813986ba4febd7d4491e325176b4eb73bd5922416cc6a545eec23c0bdbfba5'
+            '5b2ee8981bc6639edab8a31bf5809348ff1a93765109608f414790ab573a45a9')
+
+build() {
+    python stage_models.py "configd-$_configd/yang" "vyatta-cfg-$_cfg/yang" "vyatta-login-$_login/yang" "$srcdir/models"
+}
+
+check() {
+    python check_model.py
+    mkdir -p "$srcdir/check-yang"
+    cp "$srcdir/models/"*.yang "configd-$_configd/yang/configd-v1.yang" "$srcdir/check-yang/"
+    yangc "$srcdir/check-yang"
+}
+
+package() {
+    install -Dm755 "$srcdir/password_hook.py" "$pkgdir/usr/lib/nudanos/local-password/password_hook.py"
+    install -Dm644 -t "$pkgdir/usr/share/nudanos/local-password/yang" "$srcdir/models/"*.yang
+    install -Dm644 "$srcdir/vyatta-login-$_login/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

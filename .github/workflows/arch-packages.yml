@@ -20,4 +20,4 @@ jobs:
       - name: Build, install and test the client and service packages together
         run: |
           docker run --rm -v "$PWD/arch:/recipes:ro" archlinux:base-devel \
-            bash -ec 'bash /recipes/test-packages.sh && bash /recipes/test-control-plane.sh'
+            bash -ec 'bash /recipes/test-packages.sh && bash /recipes/test-control-plane.sh && bash /recipes/test-password-packages.sh'

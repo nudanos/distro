@@ -1,0 +1,37 @@
+--- a/scripts/vyatta_password_persistence.py
++++ b/scripts/vyatta_password_persistence.py
+@@ -89,10 +89,7 @@
+     return result
+ 
+ 
+-def _password_span(data, user):
+-    """Return the complete existing hash token's byte span, quotes included."""
+-    if not isinstance(user, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_-]{0,31}", user):
+-        raise SavedPasswordError("Unsupported saved account name")
++def parse_saved_config(data):
+     tokens = _tokens(data)
+     index = 0
+     separators = (b"\n", b"\r", b";")
+@@ -139,6 +136,13 @@
+             raise SavedPasswordError("Unclosed startup block")
+         return nodes
+ 
++    return statements()
++
++
++def _password_span(data, user):
++    """Return the complete existing hash token's byte span, quotes included."""
++    if not isinstance(user, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_-]{0,31}", user):
++        raise SavedPasswordError("Unsupported saved account name")
+     def single(nodes, name, value=None, leaf=False):
+         matches = [node for node in nodes if node.name == name and
+                    (value is None or (node.argument is not None and node.argument.value == value))]
+@@ -151,7 +155,7 @@
+             raise SavedPasswordError("Malformed saved account container")
+         return node
+ 
+-    system = single(statements(), b"system")
++    system = single(parse_saved_config(data), b"system")
+     login = single(system.children, b"login")
+     account = single(login.children, b"user", user.encode("ascii"))
+     auth = single(account.children, b"authentication")
