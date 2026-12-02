@@ -21,6 +21,10 @@ def login_action(match):
         command = HOOK + " validate"
     elif tag == "subst" and command.endswith("/authentication/plaintext-password/configd_subst1.cli"):
         command = HOOK + " substitute"
+    elif tag == "update" and command == "/opt/vyatta/share/tmplscripts/system/login/session-timeout/configd_update.sh":
+        # Configd schedules the implicit zero on the first login commit. The
+        # commit validator permits only zero, which needs no Arch side effect.
+        return ""
     elif tag == "syntax" and command in (
         "/opt/vyatta/share/tmplscripts/system/login/user/configd_syntax1.cli",
         "/opt/vyatta/share/tmplscripts/system/login/user/authentication/plaintext-password/configd_syntax.cli",

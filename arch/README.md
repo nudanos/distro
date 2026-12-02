@@ -34,16 +34,34 @@ Release 2.18-3 fixes on-demand provider startup. The VCI unit gives Arch's D-Bus
 
 On the same VM, `python arch/test-login-models.py POOL` checked six source archives against the reference index and compiled 14 login and access-control modules with native `yangc`. The tally model imports the TACACS model for its lockout constraint. Its dependencies include the interface and network models. The test runs as an ordinary user and stages the models in a temporary directory. [Model test and exact inputs](test-login-models.py)
 
-Full Arch login acceptance still requires the login YANG models and their providers, a native PAM policy, persistent password renewal tested through a real login, and the isolation sandbox. The existing password test cases exercise application logic. The package build loads the PAM module without enabling it in Arch's login or SSH services.
-
 ## Appliance login
 
 The Arch deployment targets the standard console, SSH and password-change services, with central authentication planned. The reference VM accepts SSH keys and runs PAM account and session checks. It disables SSH password and keyboard-interactive authentication. [Appliance login design](../docs/superpowers/specs/2026-12-01-arch-appliance-login-design.md)
 
-On the native VM, the stock `login` and `sshd` PAM service definitions shared a two-attempt lockout across entry points. A reset restored access through both. The `login`, `sshd` and `passwd` account stacks all reported an expired local password. This check invokes Linux-PAM directly. Full interactive NuDanOS renewal and central-provider integration remain pending.
+On the native VM, the stock `login` and `sshd` PAM service definitions shared a two-attempt lockout across entry points. A reset restored access through both. The `login`, `sshd` and `passwd` account stacks all reported an expired local password. This check invokes Linux-PAM directly.
 
 To reproduce, use a disposable Arch VM with a C compiler, PAM development headers, OpenSSL, and the extracted vyatta-login 2.46 source on its root filesystem. Run from this repository. The runner creates a temporary overlay and uses its own account, tally directory and expiry settings.
 
 ```sh
 sudo unshare -m --propagation private bash arch/test-appliance-pam.sh /path/to/vyatta-login-2.46
+```
+
+### Enrolled local account renewal
+
+On a native x86_64 Arch guest, an enrolled account with only its own group changed its password through the installed `/usr/bin/passwd`. The fixture verified a console login and agreement between the saved configuration, running configuration and local shadow entry. After power-off and a disk-only boot, the old password was rejected and the new password opened a console shell as the enrolled user. The general configd socket directory remained inaccessible to that account.
+
+The tested package set includes `nudanos-configd-service` and `nudanos-configd-binaries` 2.18-4, `nudanos-login-rpc` 2.46-2, `pam-vyatta-passwd` and `nudanos-local-password-model` 2.46-3, and `nudanos-password-store` and `nudanos-password-policy` 1-1. Installing the packages leaves activation to the administrator. Directory-backed accounts, interactive expiry-triggered renewal over SSH and the isolation sandbox are separate acceptance items.
+
+To reproduce, start with a fresh disposable Arch VM with those packages and their dependencies installed, configd enabled at boot, and an independent administrator login. The fixture creates a local account, initializes an empty password store and activates the appliance PAM policy. From this checkout on the guest, run:
+
+```sh
+sudo env NUDANOS_DISPOSABLE_ARCH=yes python arch/test-password-appliance.py prepare
+sudo env NUDANOS_DISPOSABLE_ARCH=yes python arch/test-password-appliance.py renew
+sudo systemctl poweroff
+```
+
+Start the same VM from its disk, sign in as the independent administrator and run:
+
+```sh
+sudo env NUDANOS_DISPOSABLE_ARCH=yes python arch/test-password-appliance.py postboot
 ```

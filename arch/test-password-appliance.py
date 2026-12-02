@@ -23,7 +23,7 @@ def run(*args, **kwargs):
     return subprocess.run(args, check=True, **kwargs)
 
 
-def terminal(args, exchanges):
+def terminal(args, exchanges, *, stop_after_match=False):
     pid, fd = pty.fork()
     if pid == 0:
         os.execvpe(args[0], args, dict(os.environ, LC_ALL="C", TERM="dumb"))
@@ -47,6 +47,8 @@ def terminal(args, exchanges):
             if reply is not None:
                 os.write(fd, reply.encode() + b"\n")
             stage += 1
+        if stop_after_match:
+            return
         deadline = time.monotonic() + 30
         while time.monotonic() < deadline:
             done, status = os.waitpid(pid, os.WNOHANG)
@@ -128,10 +130,18 @@ def main(action):
     elif action == "postboot":
         if (STATE / "boot-id").read_text() == BOOT.read_text():
             raise RuntimeError("Cold boot is required")
+        deadline = time.monotonic() + 60
+        while subprocess.run(["systemctl", "is-active", "--quiet",
+                             "systemd-user-sessions.service"]).returncode:
+            if time.monotonic() >= deadline:
+                raise RuntimeError("Arch did not open user login sessions")
+            time.sleep(0.5)
         run("systemctl", "is-active", "--quiet", "configd.service")
         run(STORE, "restore")
+        terminal(["/usr/bin/login", USER], [(b"password:", old), (b"Login incorrect", None)],
+                 stop_after_match=True)
         console(new)
-        print("Renewed account logged in after boot from the installed disk.")
+        print("Disk-only boot rejected the previous password and accepted the renewed password.")
     else:
         raise RuntimeError("Unknown acceptance phase")
 
