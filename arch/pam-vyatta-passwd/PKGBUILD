@@ -1,6 +1,6 @@
 pkgname=pam-vyatta-passwd
 pkgver=2.46
-pkgrel=2
+pkgrel=3
 pkgdesc='NuDanOS PAM password module for the configuration daemon'
 arch=('x86_64')
 url='https://github.com/nudanos/vyatta-login'
@@ -9,12 +9,16 @@ depends=('glibc' 'jansson' 'pam' 'vyatta-cfgclient' 'vyatta-util')
 checkdepends=('python-crypt_r')
 _commit=7dc1a7941ed92ebcb2827a124a3333de6d13a314
 source=("vyatta-login-$_commit.tar.gz::https://codeload.github.com/nudanos/vyatta-login/tar.gz/$_commit"
-        'appliance-password-socket.patch')
+        'appliance-password-socket.patch' 'appliance-owner.patch' 'appliance.c')
 sha256sums=('3e26a0b76cb06796c8652e581d695578db6eb7f147d6fc7bb0f52df6420bf1c3'
-            '4ca38765e6ed52257ac66ed7c7436f8a5fa098a16ae7e9c223a2bce3c35f0960')
+            '4ca38765e6ed52257ac66ed7c7436f8a5fa098a16ae7e9c223a2bce3c35f0960'
+            '77acb506915f2ab9ef9bd1f8c097aadae243ac61bc2ec02b464c94de56202569'
+            '91f5dbe002c693b8c2dee9d56b15c9d33c0a7303be11d73492dc09f1e70396f1')
 
 prepare() {
     patch -d "vyatta-login-$_commit" -p1 < "$srcdir/appliance-password-socket.patch"
+    patch -d "vyatta-login-$_commit" -p1 < "$srcdir/appliance-owner.patch"
+    cp "$srcdir/appliance.c" "vyatta-login-$_commit/src/pam_vyatta_passwd/"
 }
 
 build() {

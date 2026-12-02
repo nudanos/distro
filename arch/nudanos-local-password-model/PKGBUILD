@@ -1,6 +1,6 @@
 pkgname=nudanos-local-password-model
 pkgver=2.46
-pkgrel=1
+pkgrel=2
 pkgdesc='Opt-in configd model for enrolled local password renewal'
 arch=('any')
 url='https://github.com/nudanos/vyatta-login'
@@ -16,7 +16,7 @@ source=("vyatta-login-$_login.tar.gz::https://codeload.github.com/nudanos/vyatta
 sha256sums=('3e26a0b76cb06796c8652e581d695578db6eb7f147d6fc7bb0f52df6420bf1c3'
             'fad392aee05c9e3b151068d170cce0cc0cf45ded62c319cee19dba78823e1b74'
             '6b16f9c883b10bb522e1fcee8e1a72b59129c80f956a626de9bdc9e6a7723405'
-            '76e515fc250f60de5100a39f4f9e668295e5b1751f2401dd9fd40df74b18f7fd'
+            '86b0fedd41c97b1b7f50690aca62f40ec193a471b7f5c96fd712e7d61e2aa730'
             '25813986ba4febd7d4491e325176b4eb73bd5922416cc6a545eec23c0bdbfba5'
             '5b2ee8981bc6639edab8a31bf5809348ff1a93765109608f414790ab573a45a9')
 

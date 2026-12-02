@@ -1,0 +1,68 @@
+--- a/src/pam_vyatta_passwd/pam_vyatta_passwd.c
++++ b/src/pam_vyatta_passwd/pam_vyatta_passwd.c
+@@ -30,6 +30,8 @@
+ #include <security/pam_appl.h>
+ 
+ #include <vyatta-cfg/client/mgmt.h>
++
++int appliance_password_owner(pam_handle_t *, int, const char **, struct passwd *);
+ 
+ #define	VERIFY_PASSWORD	1
+ #define CHANGE_PASSWORD	2
+@@ -149,8 +151,7 @@
+ 
+ int
+ pam_sm_chauthtok(pam_handle_t *pamh, int pam_flags,
+-                    int argc __attribute__ ((unused)),
+-                    const char **argv __attribute__ ((unused)))
++                    int argc, const char **argv)
+ {
+ 	const char *user;
+ 	const void *oldpw;
+@@ -158,17 +159,23 @@
+ 	const char *new_pw, *cur_pw;
+ 	int ret;
+ 
+-	ret = pam_get_user(pamh, &user, NULL);
+-	if (ret != PAM_SUCCESS) {
+-		pam_syslog(pamh, LOG_DEBUG, "password - user %s is unknown",
+-			   user);
+-		return ret;
+-	}
+-	pw = pam_modutil_getpwnam(pamh, user);
+-	if (pw == NULL) {
+-		pam_syslog(pamh, LOG_ERR,
+-			   "password - no passwd entry for user %s", user);
+-		return PAM_USER_UNKNOWN;
++	struct passwd owned = {0};
++	int appliance = 0;
++	for (int i = 0; i < argc; i++)
++		if (!strcmp(argv[i], "appliance"))
++			appliance = 1;
++	if (appliance) {
++		ret = appliance_password_owner(pamh, pam_flags, &user, &owned);
++		if (ret != PAM_SUCCESS)
++			return ret;
++		pw = &owned;
++	} else {
++		ret = pam_get_user(pamh, &user, NULL);
++		if (ret != PAM_SUCCESS)
++			return ret;
++		pw = pam_modutil_getpwnam(pamh, user);
++		if (!pw)
++			return PAM_USER_UNKNOWN;
+ 	}
+ 	if (getuid() != 0 && getuid() != pw->pw_uid)
+ 		return PAM_PERM_DENIED;
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -13,7 +13,8 @@
+ 
+ LDFLAGS	+= -shared
+ SRC	:= $(SRCDIR)/pam_vyatta_passwd.c
+-OBJ	:= $(SRCDIR)/pam_vyatta_passwd.o
++SRC	+= $(SRCDIR)/appliance.c
++OBJ	:= $(SRC:.c=.o)
+ 
+ TARGET_LIB	:= $(SRCDIR)/pam_vyatta_passwd.so
+ PAM_MODULE_DIR ?= /usr/lib/security

@@ -2,6 +2,8 @@
 """Configd hooks for the opt-in local password model on Arch."""
 
 import ctypes
+from contextlib import contextmanager
+import fcntl
 import hmac
 import json
 import os
@@ -24,7 +26,8 @@ def require(condition):
         raise ValueError("Local password provider rejected this operation")
 
 
-def local_account(name):
+@contextmanager
+def enrollment(name, serialize=False):
     require(isinstance(name, str) and re.fullmatch(r"[a-zA-Z_][a-zA-Z0-9_-]*", name))
     directory = Path("/etc/nudanos/password-users")
     for path in (directory.parent.parent, directory.parent, directory):
@@ -39,10 +42,19 @@ def local_account(name):
         entry = pwd.getpwnam(name)
         require(entry.pw_name == name and 1000 <= entry.pw_uid < 60000)
         require(marker.read(32) == f"{entry.pw_uid}\n".encode())
-    entries = [line.split(":") for line in Path("/etc/passwd").read_text().splitlines()]
-    matches = [row for row in entries if row[0] == name or int(row[2]) == entry.pw_uid]
-    require(len(matches) == 1 and matches[0][0] == name and matches[0][1] == "x"
-            and int(matches[0][2]) == entry.pw_uid)
+        if serialize:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+            require(os.path.samestat(info, (directory / name).lstat()))
+        entries = [line.split(":") for line in Path("/etc/passwd").read_text().splitlines()]
+        matches = [row for row in entries if row[0] == name or int(row[2]) == entry.pw_uid]
+        require(len(matches) == 1 and matches[0][0] == name and matches[0][1] == "x"
+                and int(matches[0][2]) == entry.pw_uid)
+        yield
+
+
+def local_account(name):
+    with enrollment(name):
+        pass
 
 
 def allowed_tree(tree):
@@ -115,9 +127,14 @@ def shadow_change(name, before, after=None):
                     output.flush()
                     os.fchown(output.fileno(), info.st_uid, info.st_gid)
                     os.fchmod(output.fileno(), stat.S_IMODE(info.st_mode))
-                    for key in os.listxattr(fd):
+                    attributes = set(os.listxattr(fd))
+                    for key in set(os.listxattr(output.fileno())) - attributes:
+                        os.removexattr(output.fileno(), key)
+                    for key in attributes:
                         os.setxattr(output.fileno(), key, os.getxattr(fd, key))
                     os.fsync(output.fileno())
+                    latest = os.lstat("/etc/shadow")
+                    require(os.path.samestat(info, latest) and info.st_ctime_ns == latest.st_ctime_ns)
                     os.replace(temp, "/etc/shadow")
                     parent = os.open("/etc", os.O_RDONLY | os.O_DIRECTORY)
                     try:
@@ -136,19 +153,19 @@ def hook(action):
     client = configd.Client()
     if action in ("verify-password", "change-password"):
         name = json.loads(os.environ["VCI_RPC_METADATA"])["User"]
-        local_account(name)
         path = ["system", "login", "user", name, "authentication", "encrypted-password"]
-        current = client.tree_get_dict(path, client.RUNNING)["encrypted-password"]
-        shadow_change(name, current)
         request = sys.stdin.buffer.read(65537)
         require(len(request) <= 65536)
         values = json.loads(request)
         require(isinstance(values, dict))
-        subprocess.run(["/opt/vyatta/sbin/vyatta-password-rpc", action], input=request, check=True)
-        if action == "change-password":
+        with enrollment(name, serialize=True):
             current = client.tree_get_dict(path, client.RUNNING)["encrypted-password"]
-            require(hmac.compare_digest(crypt(values["new-password"], current), current))
             shadow_change(name, current)
+            subprocess.run(["/opt/vyatta/sbin/vyatta-password-rpc", action], input=request, check=True)
+            if action == "change-password":
+                current = client.tree_get_dict(path, client.RUNNING)["encrypted-password"]
+                require(hmac.compare_digest(crypt(values["new-password"], current), current))
+                shadow_change(name, current)
         return
 
     require(os.environ.get("VYATTA_CONFIG_SID"))
