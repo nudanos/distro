@@ -50,7 +50,7 @@ sudo unshare -m --propagation private bash arch/test-appliance-pam.sh /path/to/v
 
 On a native x86_64 Arch guest, an enrolled account with only its own group changed its password through the installed `/usr/bin/passwd`. The fixture verified a console login and agreement between the saved configuration, running configuration and local shadow entry. After power-off and a disk-only boot, the old password was rejected and the new password opened a console shell as the enrolled user. The general configd socket directory remained inaccessible to that account.
 
-The tested package set includes `nudanos-configd-service` and `nudanos-configd-binaries` 2.18-4, `nudanos-login-rpc` 2.46-2, `pam-vyatta-passwd` and `nudanos-local-password-model` 2.46-3, and `nudanos-password-store` and `nudanos-password-policy` 1-1. Installing the packages leaves activation to the administrator. Directory-backed accounts, interactive expiry-triggered renewal over SSH and the isolation sandbox are separate acceptance items.
+The tested package set includes `nudanos-configd-service` and `nudanos-configd-binaries` 2.18-4, `nudanos-login-rpc` 2.46-2, `pam-vyatta-passwd` and `nudanos-local-password-model` 2.46-3, and `nudanos-password-store` and `nudanos-password-policy` 1-1. Installing the packages leaves activation to the administrator. Directory-backed accounts and the isolation sandbox are separate acceptance items.
 
 To reproduce, start with a fresh disposable Arch VM with those packages and their dependencies installed, configd enabled at boot, and an independent administrator login. The fixture creates a local account, initializes an empty password store and activates the appliance PAM policy. From this checkout on the guest, run:
 
@@ -65,3 +65,16 @@ Start the same VM from its disk, sign in as the independent administrator and ru
 ```sh
 sudo env NUDANOS_DISPOSABLE_ARCH=yes python arch/test-password-appliance.py postboot
 ```
+
+### Forced renewal at login
+
+With the enrolled account marked for a password change, the installed console login required renewal before opening a shell. After a disk-only boot, the previous password failed and the replacement worked. The SSH test used the guest's running OpenSSH server over loopback with a pinned host key, public-key authentication and PAM. It disconnected at the new-password prompt. The account remained expired, its saved configuration matched the local password, and a second connection completed renewal using the original credential. After a second cold boot, the key opened a session, the previous password failed at the console and the replacement worked. A separate administrator SSH session retained recovery access through each renewal.
+
+Continue on the same disposable fixture after the ordinary-renewal checks above. Invoke each phase as root with `NUDANOS_DISPOSABLE_ARCH=yes`, using the same `arch/test-password-appliance.py` entry point.
+
+| Phase | When to run |
+| --- | --- |
+| `expiry-console` | While the enrolled account can still log in with its ordinary renewed password. Power off after the phase passes. |
+| `expiry-postboot` | After starting the same disk and waiting for user logins to open. |
+| `expiry-ssh` | After the console boot check. Keep an independent administrator connection open. Power off after the phase passes. |
+| `expiry-ssh-postboot` | After starting the same disk again. |
