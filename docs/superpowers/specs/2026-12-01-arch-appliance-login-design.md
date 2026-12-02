@@ -21,3 +21,17 @@ Future directory accounts should resolve through the system identity service and
 - Verify a NuDanOS user's password renewal survives immediate cold boot. A persistence failure must reach the caller and other accounts must retain their own authorization boundaries.
 - Exercise activation, upgrade, rollback and removal on both stock and administrator-edited PAM files. Check affected services for dangling module references.
 - When a central provider is selected, test account lookup, role mapping, revocation, provider outages and recovery independently of local-account renewal.
+
+## Local account expiry results
+
+These checks used disposable disk copies of the native Arch appliance and the accepted Debian-based NuDanOS image `1.0~20261118.4`. Each had a separate recovery administrator. The password changes went through the installed PAM services.
+
+| Check | Native Arch | Debian-based NuDanOS |
+| --- | --- | --- |
+| Expired console login | The installed `login` program required renewal before opening the enrolled user's shell. | The serial console required renewal before opening the ordinary user's shell. |
+| Disk-only boot after console renewal | Previous password rejected, replacement accepted. | Previous password rejected, replacement accepted. The recovery administrator also signed in. |
+| Interrupted key-based SSH renewal | Disconnected at the new-password prompt. The account remained expired, the password store still matched the local account and a reconnect accepted the previous credential for renewal. | Disconnected at the confirmation prompt. The target shadow entry and startup configuration remained byte-for-byte unchanged. A reconnect accepted the previous credential for renewal. |
+| Completed SSH renewal | Expiry cleared, the key opened a fresh session and only the replacement worked at the console. | Expiry cleared, startup configuration changed, the key opened a fresh session and only the replacement worked at the console. |
+| Disk-only boot after SSH renewal | The key worked, the console rejected the superseded password and accepted the replacement, and the administrator opened a configd session. | The key worked, the serial console rejected the superseded password and accepted the replacement, and the independent administrator executed a command as root. |
+
+The Arch fixture connected over loopback to its running OpenSSH server with password and keyboard-interactive SSH authentication disabled. The Debian reference required an interface address and the appliance's SSH service to be enabled through its configuration CLI. Its listener offered public-key and password authentication, with PAM enabled and keyboard-interactive authentication disabled. The test client selected public-key authentication exclusively on both systems. [Arch fixture and reproduction steps](../../../arch/README.md#forced-renewal-at-login)
