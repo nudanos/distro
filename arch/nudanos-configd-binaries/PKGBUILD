@@ -1,19 +1,22 @@
 pkgbase=nudanos-configd-binaries
 pkgname=(nudanos-configd-binaries nudanos-configd-service)
 pkgver=2.18
-pkgrel=3
+pkgrel=4
 pkgdesc='NuDanOS configd and configuration provider executables'
 arch=('x86_64')
 url='https://github.com/nudanos/configd'
 license=('GPL-2.0-only' 'MPL-2.0' 'BSD-3-Clause' 'MIT' 'Apache-2.0')
 depends=('glibc' 'audit' 'run-parts')
 makedepends=('go')
-source=('sources.tsv' 'stage-components.go' 'configd.sysusers' 'configd-bus-owner.conf' 'configd.socket')
+source=('sources.tsv' 'stage-components.go' 'configd.sysusers' 'configd-bus-owner.conf' 'configd.socket'
+        'configd-password.socket' 'password-listener.patch')
 sha256sums=('73558c5ec5b7bf22bb0e644ded271f24f39e53627aa7753aae9d7ba8813eba16'
             'bbb7bf7d6b0e6ee3fab89243bc3fe249cf24a7a6a102ebba90775ae44e030204'
             '1fcac5777ed3b282c840379f638f1c0dc30c1b4f8c9be55ef96e40501009c77b'
             '60500d97283ffc58951a9600af1984d77b4e7e59023a49c755f6746f748638d3'
-            'f68d8a8a4c5a8360360a1cbec3d821c3daa2081d650d18d585ee37a550b0c8ae')
+            'f68d8a8a4c5a8360360a1cbec3d821c3daa2081d650d18d585ee37a550b0c8ae'
+            '7dfdb7b912300c7985d9fd2eb38c8f7e1e3e2aac1687d7118c60bbf9237006c6'
+            '113cc955e8ffce10d27cf2322bf0f1fdba7feaf3e832b1a9a8d5f98b13817683')
 while read -r repo ref import_path digest; do
     file="${repo//\//-}-$ref.tar.gz"
     source+=("$file::https://codeload.github.com/$repo/tar.gz/$ref")
@@ -33,6 +36,9 @@ prepare() {
                 [[ -z $patch || $patch == \#* ]] && continue
                 patch --batch -d "$dir" -p1 < "$dir/debian/patches/$patch"
             done < "$series"
+        fi
+        if [[ $repo == nudanos/configd ]]; then
+            patch --batch -d "$dir" -p1 < "$srcdir/password-listener.patch"
         fi
         if [[ $repo == nudanos/* ]]; then
             # The historical source uses the unversioned Go import paths.
@@ -90,12 +96,13 @@ package_nudanos-configd-binaries() {
 
 package_nudanos-configd-service() {
     pkgdesc='NuDanOS configd, private VCI bus and provider service definitions'
-    depends=("nudanos-configd-binaries=$pkgver" 'dbus' 'systemd' 'lu' 'vyatta-cstore')
+    depends=("nudanos-configd-binaries=$pkgver-$pkgrel" 'dbus' 'systemd' 'lu' 'vyatta-cstore')
     local danos="$srcdir/gopath/src/github.com/danos" name units="$pkgdir/usr/lib/systemd/system"
     install -Dm644 "$srcdir/configd.sysusers" "$pkgdir/usr/lib/sysusers.d/nudanos-configd.conf"
     install -Dm644 "$danos/configd/debian/configd.tmpfile" "$pkgdir/usr/lib/tmpfiles.d/nudanos-configd.conf"
     sed -i '/^d[[:space:]]\+\/run\/vyatta\/configd[[:space:]]/c\d /run/vyatta/configd 0750 root vyattacfg -' \
         "$pkgdir/usr/lib/tmpfiles.d/nudanos-configd.conf"
+    printf '%s\n' 'd /run/nudanos 0755 root root -' >> "$pkgdir/usr/lib/tmpfiles.d/nudanos-configd.conf"
     install -d "$pkgdir/usr/share/dbus-1" "$pkgdir/etc/vci/bus.d" "$pkgdir/etc/vyatta" \
         "$pkgdir/etc/commit/pre-hooks.d" "$pkgdir/etc/commit/post-hooks.d"
     sed -e 's|<user>messagebus</user>|<user>dbus</user>|' \
@@ -115,10 +122,14 @@ package_nudanos-configd-service() {
         'BindReadOnlyPaths=/usr/share/dbus-1/vyatta-vci-bus.conf:/usr/share/dbus-1/system.conf' \
         > "$units/vyatta-vci-bus.service.d/activation.conf"
     install -m644 "$danos/configd/debian/configd.service" "$units/configd.service"
+    sed -i 's|-socketfile /var/run/vyatta/configd/main.sock|-socketfile /run/vyatta/configd/main.sock -password-socket /run/nudanos/password.sock|' "$units/configd.service"
+    grep -Fq -- '-password-socket /run/nudanos/password.sock' "$units/configd.service"
     install -m644 "$srcdir/configd.socket" "$units/configd.socket"
+    install -m644 "$srcdir/configd-password.socket" "$units/configd-password.socket"
     install -d "$units/configd.service.d"
-    printf '%s\n' '[Unit]' 'Requires=vyatta-vci-bus.service configd.socket' 'After=vyatta-vci-bus.service configd.socket' \
-        '[Service]' 'Sockets=configd.socket' \
+    printf '%s\n' '[Unit]' 'Requires=vyatta-vci-bus.service configd.socket configd-password.socket' \
+        'After=vyatta-vci-bus.service configd.socket configd-password.socket' \
+        '[Service]' 'Sockets=configd.socket configd-password.socket' \
         > "$units/configd.service.d/vci.conf"
     "$srcdir/bin/stage-components" "$pkgdir" "$danos/configd/debian/yangd.component" \
         "$danos/provisiond/debian/provisiond.component" "$danos/notifyd/debian/notifyd.component" \
