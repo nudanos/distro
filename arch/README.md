@@ -35,3 +35,15 @@ Release 2.18-3 fixes on-demand provider startup. The VCI unit gives Arch's D-Bus
 On the same VM, `python arch/test-login-models.py POOL` checked six source archives against the reference index and compiled 14 login and access-control modules with native `yangc`. The tally model imports the TACACS model for its lockout constraint. Its dependencies include the interface and network models. The test runs as an ordinary user and stages the models in a temporary directory. [Model test and exact inputs](test-login-models.py)
 
 Full Arch login acceptance still requires the login YANG models and their providers, a native PAM policy, persistent password renewal tested through a real login, and the isolation sandbox. The existing password test cases exercise application logic. The package build loads the PAM module without enabling it in Arch's login or SSH services.
+
+## Appliance login
+
+The Arch deployment targets the standard console, SSH and password-change services, with central authentication planned. The reference VM accepts SSH keys and runs PAM account and session checks. It disables SSH password and keyboard-interactive authentication. [Appliance login design](../docs/superpowers/specs/2026-12-01-arch-appliance-login-design.md)
+
+On the native VM, the stock `login` and `sshd` PAM service definitions shared a two-attempt lockout across entry points. A reset restored access through both. The `login`, `sshd` and `passwd` account stacks all reported an expired local password. This check invokes Linux-PAM directly. Full interactive NuDanOS renewal and central-provider integration remain pending.
+
+To reproduce, use a disposable Arch VM with a C compiler, PAM development headers, OpenSSL, and the extracted vyatta-login 2.46 source on its root filesystem. Run from this repository. The runner creates a temporary overlay and uses its own account, tally directory and expiry settings.
+
+```sh
+sudo unshare -m --propagation private bash arch/test-appliance-pam.sh /path/to/vyatta-login-2.46
+```
